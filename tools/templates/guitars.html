@@ -21,6 +21,7 @@ button span{color:var(--pm);margin-left:3px}
 .grid a{display:grid;text-decoration:none;text-align:center;line-height:1.3}
 .grid svg,.grid img{transition:transform .18s;margin-bottom:12px}
 .grid img{display:block;width:100%;height:auto}
+.grid img,#pic img{filter:drop-shadow(0 0 1px #c3ced380)}
 .grid a:hover svg,.grid a:hover img{transform:translateY(-8px)}
 .grid strong{font:600 17px/1.2 var(--f)}
 .grid a:hover strong{color:var(--sel)}
@@ -44,7 +45,7 @@ h3{font:600 20px var(--f);margin:22px 0 4px}
 .d{grid-template-columns:1fr}#pic svg,#pic img{height:46vh}#txt{padding:18px 18px 26px}#txt h2{margin-right:0}}
 @media(prefers-reduced-motion:reduce){.grid svg,.grid img{transition:none}}
 </style></head><body>
-<header class="in"><a class="back" href="./">Home</a><h1>Guitar collection</h1><p>Pick a guitar to see its woods, pickups, tuning and presets. Drawings follow each guitar's real scale length, strings and pickup layout; body shapes and colors are approximate.</p></header>
+<header class="in"><a class="back" href="./">Home</a><h1>Guitar collection</h1><p>Pick a guitar to see its woods, pickups, tuning and presets. Guitars without a photo yet are drawn from their real scale length, strings and pickup layout; their body shapes and colors are approximate.</p></header>
 <main class="wall"><div class="in">
 <form id="f" role="search">
 <label>Search<input id="q" type="search" placeholder="Burl, Fishman, Drop D" autocomplete="off"></label>

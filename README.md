@@ -25,7 +25,7 @@ New guitars get a drawing guessed from the model, finish and top wood. To choose
 
 - `Shape`: superstrat, strat, doublecut, singlecut, semihollow, v, x, explorer or mockingbird.
 - `Paint`: a pattern and its colors, such as `burst #ff9a26 #b8140f`.
-- `Photo`: a file in `site/guitars/`, shown instead of the drawing, with `Photo Credit`, `Photo Source` and `Photo Note`.
+- `Photo`: a file in `site/guitars/`, shown instead of the drawing, best as a WebP with a transparent background. `Photo Credit`, `Photo Source` and `Photo Note` show under the photo; leave the credit empty for your own photos.
 
 Then run `python3 tools/build_index.py`, commit and push.
 
