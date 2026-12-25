@@ -45,7 +45,7 @@ h3{font:600 20px var(--f);margin:22px 0 4px}
 .d{grid-template-columns:1fr}#pic svg,#pic img{height:46vh}#txt{padding:18px 18px 26px}#txt h2{margin-right:0}}
 @media(prefers-reduced-motion:reduce){.grid svg,.grid img{transition:none}}
 </style></head><body>
-<header class="in"><a class="back" href="./">Home</a><h1>Guitar collection</h1><p>Pick a guitar to see its woods, pickups, tuning and presets. Guitars without a photo yet are drawn from their real scale length, strings and pickup layout; their body shapes and colors are approximate.</p></header>
+<header class="in"><a class="back" href="./">Home</a><h1>Guitar collection</h1><p>Pick a guitar to see its woods, pickups, tuning and presets. Guitars without a photo yet are drawn from their real scale length, strings and pickup layout; their body shapes and colors are approximate. The <a href="pickups.html">pickup guide</a> covers what is under the strings.</p></header>
 <main class="wall"><div class="in">
 <form id="f" role="search">
 <label>Search<input id="q" type="search" placeholder="Burl, Fishman, Drop D" autocomplete="off"></label>
@@ -87,6 +87,15 @@ function arrange() {
   const order = {color: () => 0, maker: (a, b) => name(a).localeCompare(name(b)), scale: (a, b) => a.dataset.scale - b.dataset.scale}[by];
   $('g').append(...[...cards].sort(order));
 }
+function spec(value) {
+  if (!Array.isArray(value)) return el('dd', value);
+  const dd = el('dd');
+  for (const [text, pickup] of value) {
+    const between = /^( \/ |, )?/.exec(text)[0], name = text.slice(between.length);
+    dd.append(between, pickup ? el('a', name, {href: 'pickups.html#' + pickup}) : name);
+  }
+  return dd;
+}
 function show() {
   const slug = decodeURIComponent(location.hash.slice(1)), g = Object.hasOwn(data, slug) && data[slug];
   if (!g) { if ($('d').open) $('d').close(); return; }
@@ -99,7 +108,7 @@ function show() {
   }
   $('name').textContent = g.name;
   $('sub').textContent = g.style + (g.custom ? ', custom build' : '');
-  $('specs').replaceChildren(...g.specs.flatMap(([k, v]) => [el('dt', k), el('dd', v)]));
+  $('specs').replaceChildren(...g.specs.flatMap(([k, v]) => [el('dt', k), spec(v)]));
   $('pre').replaceChildren();
   if (g.presets.length) {
     const list = el('ul');

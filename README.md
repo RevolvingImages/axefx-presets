@@ -29,6 +29,12 @@ New guitars get a drawing guessed from the model, finish and top wood. To choose
 
 Then run `python3 tools/build_index.py`, commit and push.
 
+## Edit the pickup guide
+
+The words on the pickup page are in `data/pickups.md`. Edit them there; the hourly guitar update rebuilds the page, or run `python3 tools/build_index.py` before you commit.
+
+Which guitars have each pickup comes from the Guitars spreadsheet. When a guitar gets a pickup that isn't in the guide yet, add an entry whose `Match` line is spelled the way the spreadsheet spells it. Until then, the build log lists it.
+
 ## Connect Azure (once)
 
 In the [Azure portal](https://portal.azure.com), choose **Create a resource**, then **Static Web Apps**, then **Create**.
