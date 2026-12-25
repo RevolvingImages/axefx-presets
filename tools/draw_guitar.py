@@ -16,9 +16,10 @@ BODIES = {
     "semihollow": "M-12-72C-20-82-34-96-54-94C-74-90-78-70-70-54C-64-42-60-36-64-24C-72-8-82 6-82 28C-82 62-46 78 0 78C46 78 82 62 82 28C82 6 72-8 64-24C60-36 64-42 70-54C78-70 74-90 54-94C34-96 20-82 12-72Z",
     "v": "M-12-70C-24-66-28-58-32-46C-46-2-66 44-82 84C-86 98-72 102-62 94C-44 78-24 54-10 40C-4 34 4 34 10 40C24 54 44 78 62 94C72 102 86 98 82 84C66 44 46-2 32-46C28-58 24-66 12-70Z",
     "explorer": "M-12-60L-50-62C-60-62-64-54-60-46L-44-8L-70 78C-73 90-64 96-54 91L50 58C62 54 66 44 62 34L46-14L58-88C59-100 50-104 42-96L12-56Z",
+    "x": "M-11-72C-13-66-22-66-38-60C-36-46-32-34-32-20C-36 10-62 66-86 124C-58 84-24 40 6 39C32 40 52 58 70 77C62 44 38 10 34-16C36-40 54-74 69-108C48-94 28-70 18-66C13-65 12-68 11-72Z",
     "mockingbird": "M-12-60C-22-70-36-92-52-96C-60-96-62-86-58-76C-52-62-48-52-50-38C-54-20-74 4-76 30C-76 48-60 56-44 50C-26 42-12 44 0 54C18 68 46 74 70 66C62 48 54 30 50 10C46-10 46-30 52-50C58-74 66-96 74-116C54-108 26-86 12-58Z",
 }
-FRETS = {"strat": 22, "semihollow": 22, "explorer": 22, "singlecut": 22, "doublecut": 24, "mockingbird": 24}
+FRETS = {"strat": 22, "semihollow": 22, "explorer": 22, "x": 22, "singlecut": 22, "doublecut": 24, "mockingbird": 24}
 THREE_A_SIDE = {"semihollow", "singlecut", "doublecut"}
 BOARDS = {"maple": "#d9b27c", "roasted": "#a56a35", "pale moon": "#b79a72", "blue": "#2f63a8", "purple": "#6b3a9c",
           "pink": "#d4568f", "aqua": "#2f9fa0", "rosewood": "#4a2c1f", "less color": "#4b3a2e"}
@@ -216,13 +217,13 @@ def draw(g, crop=None):
         hole = 'M50-20C44-24 42-16 47-13C54-8 50 14 54 26C58 34 64 30 61 24C57 20 60-10 50-20Z'
         extras += f'<g fill="#17110d"><path d="{hole}"/><path d="{hole}" transform="scale(-1 1)"/></g>'
         extras += f'<path d="M14-62L34-40L30 2L18 2Z" fill="{guard}"/>'
-    knob_spots = {"v": [(34, 38), (45, 56)], "explorer": [(34, 32), (48, 38)], "semihollow": [(40, 40), (58, 46), (34, 58), (52, 62)],
+    knob_spots = {"v": [(34, 38), (45, 56)], "explorer": [(34, 32), (48, 38)], "x": [(28, 4), (36, 26)], "semihollow": [(40, 40), (58, 46), (34, 58), (52, 62)],
                   "mockingbird": [(32, 30), (46, 44)]}.get(shape, [(37, 22), (45, 6)])
     if g["Configuration"] == "Piezo":
         knob_spots = []
     knobs = "".join(f'<circle cx="{x}" cy="{y}" r="4.6" fill="#1c1e20" stroke="#8f979d" stroke-width="1.1"/>' for x, y in knob_spots)
 
-    bottom = max({"v": 104, "explorer": 98, "semihollow": 82, "mockingbird": 74}.get(shape, 66), offset + 30)
+    bottom = max({"v": 104, "explorer": 98, "x": 128, "semihollow": 82, "mockingbird": 74}.get(shape, 66), offset + 30)
     x, y, w, h = (-88, -126, 176, bottom + 128) if crop == "body" else (-88, top - 4, 176, bottom - top + 6)
     active = g["Active/Passive"] == "Active"
     return (
