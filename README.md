@@ -11,10 +11,23 @@ Everything in `site/` is public on the website.
 
 ## Add or update a guitar
 
-1. Edit `data/guitars.csv`, one row per guitar. This file is public, so leave out where guitars are kept, what they cost and serial numbers.
-2. `Shape` picks the body outline: superstrat, strat, doublecut, singlecut, semihollow, v, x, explorer or mockingbird. `Paint` is a pattern and its colors, such as `burst #ff9a26 #b8140f`.
-3. To show a photo instead of the drawing, put it in `site/guitars/` and fill in `Photo` (the file name), `Photo Credit`, `Photo Source` and `Photo Note`.
-4. Run `python3 tools/build_index.py`, then commit and push.
+Edit the private Guitars spreadsheet. The website follows on its own, usually within half an hour.
+
+1. A second spreadsheet, the website copy, picks up the public columns and skips guitars marked Sold. Its Website list tab is published as CSV at the address in `data/sheet-url.txt`.
+2. The workflow [Update guitars from the spreadsheet](.github/workflows/update-guitars.yml) reads that address every 15 minutes, saves `data/guitars.csv`, rebuilds the pages and publishes them. To update right away, open it under Actions and choose **Run workflow**.
+3. If the list is empty, broken, or suddenly missing more than 30% of its guitars, the site keeps the last good list and an issue is opened here. If the drop is real, run the workflow with the big change box ticked.
+
+Don't edit `data/guitars.csv` by hand, because the next update replaces it.
+
+### Change a drawing or add a photo
+
+New guitars get a drawing guessed from the model, finish and top wood. To choose it yourself, add a row to `data/looks.csv` with the same brand, model and style:
+
+- `Shape`: superstrat, strat, doublecut, singlecut, semihollow, v, x, explorer or mockingbird.
+- `Paint`: a pattern and its colors, such as `burst #ff9a26 #b8140f`.
+- `Photo`: a file in `site/guitars/`, shown instead of the drawing, with `Photo Credit`, `Photo Source` and `Photo Note`.
+
+Then run `python3 tools/build_index.py`, commit and push.
 
 ## Connect Azure (once)
 

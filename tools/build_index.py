@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """Rebuild the home page and the guitar collection page.
 
-site/index.html    from the preset pages in site/presets and data/guitars.csv
-site/guitars.html  from data/guitars.csv
+site/index.html    from the preset pages in site/presets and the guitar list
+site/guitars.html  from the guitar list: data/guitars.csv and data/looks.csv
 
 Run from anywhere after changing a preset page or the guitar list:
     python3 tools/build_index.py
 """
 import colorsys
-import csv
 import html
 import json
 import re
 from pathlib import Path
 
 from draw_guitar import draw, paint_parts
+from guitars import load
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -66,18 +66,6 @@ def color_order(guitar):
     return 0, (hue + .06) % 1
 
 
-def read_guitars():
-    with open(ROOT / "data" / "guitars.csv", newline="", encoding="utf-8") as file:
-        guitars = list(csv.DictReader(file))
-    for g in guitars:
-        g["name"] = f"{g['Brand']} {g['Model']}"
-        g["slug"] = re.sub(r"[^a-z0-9]+", "-", f"{g['name']} {g['Style']}".lower()).strip("-")
-        g["presets"] = []
-    if len({g["slug"] for g in guitars}) != len(guitars):
-        raise SystemExit("data/guitars.csv: two guitars share the same brand, model and style")
-    return sorted(guitars, key=color_order)
-
-
 def guitar_for(preset, guitars):
     """The guitar a preset names, such as "Kiesel A2 (Brown Burst)", or None if it is unclear."""
     named = preset["guitar"]
@@ -104,15 +92,17 @@ def card(g):
     kinds = " ".join(filter(None, [
         "multiscale" if "Multiscale" in g["Notes"] else "", "preset" if g["presets"] else "", "custom" if g["Custom"] == "Y" else ""]))
     words = " ".join([g["name"], *(g[k] for k in ("Style", "Tuning Name", *SPECS))]).lower()
-    return (f'<li data-maker="{esc(g["Brand"])}" data-strings="{g["Strings"]}" data-bridge="{esc(bridge_group(g["Bridge"]))}" '
-            f'data-tuning="{esc(g["Tuning Name"])}" data-is="{kinds}" data-scale="{g["Scale"].split("-")[-1]}" data-words="{esc(words)}">'
+    return (f'<li data-maker="{esc(g["Brand"])}" data-strings="{g["strings"]}" data-bridge="{esc(bridge_group(g["Bridge"]))}" '
+            f'data-tuning="{esc(g["Tuning Name"])}" data-is="{kinds}" data-scale="{g["scale"][1]:g}" data-words="{esc(words)}">'
             f'<a href="#{g["slug"]}">{picture(g)}<strong>{esc(g["name"])}</strong><span>{esc(g["Style"])}</span></a></li>')
 
 
 def bridge_group(name):
     if name in ("Fixed", "Evertune"):
         return name
-    return "Locking tremolo" if "Floyd" in name or "Edge" in name else "Tremolo"
+    if "Floyd" in name or "Edge" in name:
+        return "Locking tremolo"
+    return "Tremolo" if any(word in name for word in ("Trem", "Vibr", "Bigsby")) else name
 
 
 def details(g):
@@ -120,9 +110,9 @@ def details(g):
     for key in SPECS:
         value = g[key]
         if key == "Tuning":
-            value = f"{g['Tuning Name']}: {notes(value)}"
+            value = ": ".join(filter(None, [g["Tuning Name"], notes(value)]))
         elif key == "Scale":
-            value += " in"
+            value += " in" if value else ""
         elif key == "Gauge" and value == "Factory":
             value = "Factory set"
         if value:
@@ -133,7 +123,7 @@ def details(g):
 
 
 def options(values):
-    return "".join(f"<option>{esc(v)}</option>" for v in sorted(set(values), key=str.casefold))
+    return "".join(f"<option>{esc(v)}</option>" for v in sorted(set(filter(None, values)), key=str.casefold))
 
 
 def write(name, **parts):
@@ -144,27 +134,29 @@ def write(name, **parts):
 
 
 presets = sorted((read_preset(p) for p in (SITE / "presets").glob("*.html")), key=lambda p: p["title"].casefold())
-guitars = read_guitars()
+guitars = sorted(load(ROOT / "data"), key=color_order)
 for p in presets:
     p["match"] = guitar_for(p, guitars)
     if p["match"]:
         p["match"]["presets"].append(p)
 
-counts = {s: sum(g["Strings"] == s for g in guitars) for s in sorted({g["Strings"] for g in guitars}, key=int)}
+counts = {s: sum(g["strings"] == s for g in guitars) for s in sorted({g["strings"] for g in guitars})}
+basses = {s for s in counts if all(g["bass"] for g in guitars if g["strings"] == s)}
 write("guitars.html",
       total=len(guitars),
       cards="\n".join(card(g) for g in guitars),
-      chips="".join(f'<button type="button" data-strings="{s}" aria-pressed="false">{s}-string{" bass" if s == "5" else ""} <span>{n}</span></button>' for s, n in counts.items()),
+      chips="".join(f'<button type="button" data-strings="{s}" aria-pressed="false">{s}-string{" bass" if s in basses else ""} <span>{n}</span></button>' for s, n in counts.items()),
       makers=options(g["Brand"] for g in guitars),
       bridges=options(bridge_group(g["Bridge"]) for g in guitars),
       tunings=options(g["Tuning Name"] for g in guitars),
       data=json.dumps({g["slug"]: details(g) for g in guitars}, ensure_ascii=False).replace("</", "<\\/"))
 
-step = len(guitars) / HOME_ROW
+shown = min(HOME_ROW, len(guitars))
+step = len(guitars) / shown
 write("index.html",
       total=len(guitars),
       row="\n".join(f'<li><a href="guitars.html#{g["slug"]}" aria-label="{esc(g["name"])}, {esc(g["Style"])}">{draw(g)}</a></li>'
-                    for g in (guitars[int(i * step)] for i in range(HOME_ROW))),
+                    for g in (guitars[int(i * step)] for i in range(shown))),
       presets="\n".join(
           f'<li><a href="presets/{esc(p["file"])}"><i>{draw(p["match"], crop="body") if p["match"] else ""}</i>'
           f'<div><h3>{esc(p["title"])}</h3><p>{esc(p["style"])}</p></div>'
