@@ -2,7 +2,7 @@ name: Update guitars from the spreadsheet
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       allow_big_change:
