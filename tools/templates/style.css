@@ -1,0 +1,14 @@
+:root{color-scheme:light dark;--pg:#e9edef;--ink:#1b2428;--mut:#55646b;--ln:#c3cdd1;--tb:#f8fafa;--hi:#dbe2e5;--lk:#1c5f86;--pn:#20282c;--pn2:#2b353a;--pt:#e6eced;--pm:#a9b9bf;--sel:#ffc02e;--f:Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){:root{--pg:#161c1f;--ink:#dfe6e8;--mut:#9dacb2;--ln:#39464c;--tb:#1d2528;--hi:#28333a;--lk:#86c4e8;--pn:#0f1416;--pn2:#1f282c}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+.in{max-width:1320px;margin:0 auto;padding-left:20px;padding-right:20px}
+h1{font:600 clamp(32px,5vw,54px)/1.05 var(--f);margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:var(--mut);font-size:18px;max-width:65ch}
+h2{font:600 clamp(25px,3vw,32px)/1.15 var(--f);margin:0}
+ul{list-style:none;margin:0;padding:0}
+a{color:var(--lk)}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+svg{display:block;width:100%;height:auto}
+.wall{background:var(--pn);color:var(--pt)}
+.wall a{color:var(--pt)}

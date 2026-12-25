@@ -1,45 +1,32 @@
 #!/usr/bin/env python3
-"""Rebuild site/index.html from the preset pages in site/presets.
+"""Rebuild the home page and the guitar collection page.
 
-Run from anywhere after adding, changing or removing a preset page:
+site/index.html    from the preset pages in site/presets and data/guitars.csv
+site/guitars.html  from data/guitars.csv
+
+Run from anywhere after changing a preset page or the guitar list:
     python3 tools/build_index.py
 """
+import colorsys
+import csv
 import html
+import json
 import re
 from pathlib import Path
 
-SITE = Path(__file__).resolve().parent.parent / "site"
+from draw_guitar import draw, paint_parts
 
-PAGE = """<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Axe-Fx III Presets</title>
-<meta name="description" content="Guitar tone presets for the Fractal Audio Axe-Fx III, with block settings, scenes and signal chains.">
-<style>
-:root{{color-scheme:light dark;--pg:#e9edef;--ink:#1b2428;--mut:#55646b;--ln:#c3cdd1;--hi:#dbe2e5;--lk:#1c5f86;--sel:#ffc02e;--f:Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",sans-serif}}
-@media(prefers-color-scheme:dark){{:root{{--pg:#161c1f;--ink:#dfe6e8;--mut:#9dacb2;--ln:#39464c;--hi:#28333a;--lk:#86c4e8}}}}
-*{{box-sizing:border-box}}
-body{{margin:0;background:var(--pg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}}
-.in{{max-width:1180px;margin:0 auto;padding:36px 20px 70px}}
-h1{{font:600 clamp(32px,5vw,54px)/1.05 var(--f);margin:0 0 8px;text-wrap:balance}}
-header p{{margin:0 0 28px;color:var(--mut);font-size:18px;max-width:65ch}}
-ul{{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}}
-li{{border-bottom:1px solid var(--ln)}}
-li a{{display:grid;grid-template-columns:5fr 4fr;gap:2px 32px;padding:16px 12px;color:inherit;text-decoration:none}}
-li a:hover{{background:var(--hi)}}
-a:focus-visible{{outline:3px solid var(--sel);outline-offset:-3px}}
-h2{{font:600 23px/1.2 var(--f);margin:0 0 3px;color:var(--lk)}}
-li p{{margin:0}}
-.rig{{color:var(--mut);font-size:15px}}
-@media(max-width:700px){{li a{{grid-template-columns:1fr;gap:6px;padding:16px 4px}}}}
-</style></head><body><div class="in">
-<header><h1>Axe-Fx III Presets</h1><p>Each page has a clickable signal chain, the settings for every block, and the scenes.</p></header>
-<main><ul>
-{items}
-</ul></main>
-</div></body></html>
-"""
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+TEMPLATES = ROOT / "tools" / "templates"
+SPECS = ["Finish", "Body Wood", "Top Wood", "Fretboard", "Strings", "Scale", "Tuning", "Gauge", "Neck Radius", "Bridge",
+         "Configuration", "Bridge Pickup", "Neck / Middle Pickup", "Active/Passive", "Notes"]
+LABELS = {"Body Wood": "Body", "Top Wood": "Top", "Gauge": "String gauge", "Neck Radius": "Fretboard radius",
+          "Configuration": "Pickup layout", "Bridge Pickup": "Bridge pickup", "Neck / Middle Pickup": "Neck / middle pickup",
+          "Active/Passive": "Electronics"}
+HOME_ROW = 11  # guitars shown on the home page
 
-ITEM = """<li><a href="presets/{file}"><div><h2>{title}</h2><p>{style}</p></div><div class="rig"><p>{guitar}</p><p>{tuning}</p></div></a></li>"""
+esc = html.escape
 
 
 def text(fragment):
@@ -57,7 +44,7 @@ def row(label, page, path):
     return find(rf"<t[dh][^>]*>\s*(?:<strong>)?{label}(?:</strong>)?\s*</t[dh]>\s*<td[^>]*>(.*?)</td>", page, path)
 
 
-def read(path):
+def read_preset(path):
     page = path.read_text(encoding="utf-8")
     return {
         "file": path.name,
@@ -68,7 +55,118 @@ def read(path):
     }
 
 
-presets = sorted((read(p) for p in (SITE / "presets").glob("*.html")), key=lambda p: p["title"].casefold())
-items = "\n".join(ITEM.format(**{k: html.escape(v) for k, v in p.items()}) for p in presets)
-(SITE / "index.html").write_text(PAGE.format(items=items), encoding="utf-8")
-print(f"Linked {len(presets)} presets")
+def color_order(guitar):
+    """Rainbow order by the most vivid paint color, with neutral finishes last, light to dark."""
+    kind, colors, _ = paint_parts(guitar["Paint"])
+    colors = colors[:1] if kind == "sparkle" else colors[:2]
+    hsv = [colorsys.rgb_to_hsv(*(int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))) for c in colors if len(c) == 7]
+    hue, saturation, value = max(hsv, key=lambda c: c[1] * c[2])
+    if saturation * value < .4 or kind in ("picasso", "flake"):
+        return 1, -hsv[0][2]
+    return 0, (hue + .06) % 1
+
+
+def read_guitars():
+    with open(ROOT / "data" / "guitars.csv", newline="", encoding="utf-8") as file:
+        guitars = list(csv.DictReader(file))
+    for g in guitars:
+        g["name"] = f"{g['Brand']} {g['Model']}"
+        g["slug"] = re.sub(r"[^a-z0-9]+", "-", f"{g['name']} {g['Style']}".lower()).strip("-")
+        g["presets"] = []
+    if len({g["slug"] for g in guitars}) != len(guitars):
+        raise SystemExit("data/guitars.csv: two guitars share the same brand, model and style")
+    return sorted(guitars, key=color_order)
+
+
+def guitar_for(preset, guitars):
+    """The guitar a preset names, such as "Kiesel A2 (Brown Burst)", or None if it is unclear."""
+    named = preset["guitar"]
+    found = [g for g in guitars if re.match(re.escape(g["name"]) + r"(?![\w-])", named)]
+    if "(" in named:
+        found = [g for g in found if f"({g['Style']})" in named]
+    if len(found) != 1:
+        print(f"Note: {preset['file']} names {named!r}, which matches {len(found)} guitars")
+        return None
+    return found[0]
+
+
+def notes(tuning):
+    return " ".join(re.findall(r"[A-G][#b]?", tuning))
+
+
+def picture(g):
+    if g["Photo"]:
+        return f'<img src="guitars/{esc(g["Photo"])}" alt="" loading="lazy">'
+    return draw(g)
+
+
+def card(g):
+    kinds = " ".join(filter(None, [
+        "multiscale" if "Multiscale" in g["Notes"] else "", "preset" if g["presets"] else "", "custom" if g["Custom"] == "Y" else ""]))
+    words = " ".join([g["name"], *(g[k] for k in ("Style", "Tuning Name", *SPECS))]).lower()
+    return (f'<li data-maker="{esc(g["Brand"])}" data-strings="{g["Strings"]}" data-bridge="{esc(bridge_group(g["Bridge"]))}" '
+            f'data-tuning="{esc(g["Tuning Name"])}" data-is="{kinds}" data-scale="{g["Scale"].split("-")[-1]}" data-words="{esc(words)}">'
+            f'<a href="#{g["slug"]}">{picture(g)}<strong>{esc(g["name"])}</strong><span>{esc(g["Style"])}</span></a></li>')
+
+
+def bridge_group(name):
+    if name in ("Fixed", "Evertune"):
+        return name
+    return "Locking tremolo" if "Floyd" in name or "Edge" in name else "Tremolo"
+
+
+def details(g):
+    specs = []
+    for key in SPECS:
+        value = g[key]
+        if key == "Tuning":
+            value = f"{g['Tuning Name']}: {notes(value)}"
+        elif key == "Scale":
+            value += " in"
+        elif key == "Gauge" and value == "Factory":
+            value = "Factory set"
+        if value:
+            specs.append([LABELS.get(key, key), value])
+    return {"name": g["name"], "style": g["Style"], "custom": g["Custom"] == "Y", "specs": specs,
+            "presets": [[p["file"], p["title"], p["style"]] for p in g["presets"]],
+            "photo": [g["Photo Credit"], g["Photo Source"], g["Photo Note"]] if g["Photo"] else None}
+
+
+def options(values):
+    return "".join(f"<option>{esc(v)}</option>" for v in sorted(set(values), key=str.casefold))
+
+
+def write(name, **parts):
+    page = (TEMPLATES / name).read_text(encoding="utf-8").replace("{{style}}", (TEMPLATES / "style.css").read_text(encoding="utf-8").strip())
+    for key, value in parts.items():
+        page = page.replace("{{" + key + "}}", str(value))
+    (SITE / name).write_text(page, encoding="utf-8")
+
+
+presets = sorted((read_preset(p) for p in (SITE / "presets").glob("*.html")), key=lambda p: p["title"].casefold())
+guitars = read_guitars()
+for p in presets:
+    p["match"] = guitar_for(p, guitars)
+    if p["match"]:
+        p["match"]["presets"].append(p)
+
+counts = {s: sum(g["Strings"] == s for g in guitars) for s in sorted({g["Strings"] for g in guitars}, key=int)}
+write("guitars.html",
+      total=len(guitars),
+      cards="\n".join(card(g) for g in guitars),
+      chips="".join(f'<button type="button" data-strings="{s}" aria-pressed="false">{s}-string{" bass" if s == "5" else ""} <span>{n}</span></button>' for s, n in counts.items()),
+      makers=options(g["Brand"] for g in guitars),
+      bridges=options(bridge_group(g["Bridge"]) for g in guitars),
+      tunings=options(g["Tuning Name"] for g in guitars),
+      data=json.dumps({g["slug"]: details(g) for g in guitars}, ensure_ascii=False).replace("</", "<\\/"))
+
+step = len(guitars) / HOME_ROW
+write("index.html",
+      total=len(guitars),
+      row="\n".join(f'<li><a href="guitars.html#{g["slug"]}" aria-label="{esc(g["name"])}, {esc(g["Style"])}">{draw(g)}</a></li>'
+                    for g in (guitars[int(i * step)] for i in range(HOME_ROW))),
+      presets="\n".join(
+          f'<li><a href="presets/{esc(p["file"])}"><i>{draw(p["match"], crop="body") if p["match"] else ""}</i>'
+          f'<div><h3>{esc(p["title"])}</h3><p>{esc(p["style"])}</p></div>'
+          f'<div class="rig"><p>{esc(p["guitar"])}</p><p>{esc(p["tuning"])}</p></div></a></li>' for p in presets))
+print(f"Linked {len(presets)} presets and {len(guitars)} guitars")
