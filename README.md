@@ -11,10 +11,10 @@ Everything in `site/` is public on the website.
 
 ## Add or update a guitar
 
-Edit the private Guitars spreadsheet. The website follows on its own, usually within half an hour.
+Edit the private Guitars spreadsheet. The website follows on its own, usually within an hour or so.
 
 1. A second spreadsheet, the website copy, picks up the public columns and skips guitars marked Sold. Its Website list tab is published as CSV at the address in `data/sheet-url.txt`.
-2. The workflow [Update guitars from the spreadsheet](.github/workflows/update-guitars.yml) reads that address every 15 minutes, saves `data/guitars.csv`, rebuilds the pages and publishes them. To update right away, open it under Actions and choose **Run workflow**.
+2. The workflow [Update guitars from the spreadsheet](.github/workflows/update-guitars.yml) reads that address every hour, saves `data/guitars.csv`, rebuilds the pages and publishes them. To update right away, open it under Actions and choose **Run workflow**.
 3. If the list is empty, broken, or suddenly missing more than 30% of its guitars, the site keeps the last good list and an issue is opened here. If the drop is real, run the workflow with the big change box ticked.
 
 Don't edit `data/guitars.csv` by hand, because the next update replaces it.
