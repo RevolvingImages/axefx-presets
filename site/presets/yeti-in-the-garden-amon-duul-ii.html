@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yeti in the Garden</title>
+<style>
+:root{color-scheme:light dark;--pg:#e9edef;--ink:#1b2428;--mut:#55646b;--ln:#c3cdd1;--tb:#f8fafa;--hd:#dbe2e5;--hi:#ffe9ad;--lk:#1c5f86;--pn:#20282c;--pn2:#2b353a;--pt:#e6eced;--pm:#9fb0b6;--sel:#ffc02e;--f:Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){:root{--pg:#161c1f;--ink:#dfe6e8;--mut:#9dacb2;--ln:#39464c;--tb:#1d2528;--hd:#28333a;--hi:#54440f;--lk:#86c4e8;--pn:#0f1416;--pn2:#1f282c}}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--pg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+.in{max-width:1180px;margin:0 auto;padding:0 20px}
+header.in{padding-top:36px;padding-bottom:24px}
+h1{font:600 clamp(32px,5vw,54px)/1.05 var(--f);margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:var(--mut);font-size:18px}
+#bar{position:sticky;top:0;z-index:5;background:var(--pn);color:var(--pt)}
+#bar .in{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto}
+#bar button{flex:1 0 auto;display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 14px 4px 6px;font:15px var(--f);color:var(--pt);background:var(--pn2);border:1px solid transparent;border-radius:4px;cursor:pointer}
+#bar b{display:grid;place-items:center;width:30px;height:30px;border:2px solid #71838a;border-radius:3px;font-size:17px}
+#bar [aria-pressed=true]{border-color:var(--sel)}#bar [aria-pressed=true] b{border-color:var(--sel);color:var(--sel)}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+#rig{background:var(--pn);color:var(--pt);padding:6px 0 28px}
+#info{margin:6px 0 10px}#info strong{font:600 20px var(--f)}
+#info span{color:var(--pm)}
+.gs{overflow-x:auto}.gs svg{display:block;width:100%;min-width:860px;height:auto}
+svg text{text-anchor:middle;font-family:var(--f)}
+.ax{fill:#82949b;font-size:12px}
+.em{fill:#0003;stroke:#ffffff0f}.sh{fill:var(--pn);stroke:#5d6d74}
+.w{fill:none;stroke:#e4eaec;stroke-width:2.2}
+.br.dim{stroke:#66767d;stroke-dasharray:4 5;stroke-width:1.6}
+.j{fill:none;stroke:#c98a91;stroke-width:1.6;stroke-dasharray:2 5}.jh{fill:#c98a91}
+g.q .hit{pointer-events:none}.b{cursor:pointer;outline:none}.hit{fill:none;pointer-events:all}
+.bk{fill:color-mix(in srgb,var(--c) 42%,#12181a);stroke:var(--c);stroke-width:2}
+.bl{fill:#fff;font-size:15.5px}.bc{fill:#fff;font-size:12.5px}
+.b.off .bk{fill:#171d20;stroke:#6b7a81;stroke-dasharray:4 3;stroke-width:1.5}.b.off text{fill:#a3b2b8}
+.b.sel .hit{stroke:var(--sel);stroke-width:2.5}.b:focus-visible .hit{stroke:#fff;stroke-width:3}
+.key{color:var(--pm);font-size:14px;margin:8px 0 18px}
+#det{border-top:1px solid #4a595f;padding-top:16px;min-height:120px}
+#det h2{font:600 22px var(--f);margin:0 0 2px}#det p{margin:0 0 10px;color:var(--pm);max-width:75ch}
+#det table{border-collapse:collapse;width:100%;font-size:15px}
+#det td,#det th{text-align:left;padding:5px 14px 5px 0;border-bottom:1px solid #38454b;vertical-align:top;font-weight:400}
+#det th{color:var(--pm);width:24%}#det td:nth-child(2){font-weight:600;width:28%}#det a{color:#9fd3f0}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:18px}
+a{color:var(--lk)}nav a{padding:4px 0}
+main.in{padding-bottom:70px}
+main h2{font:600 29px/1.2 var(--f);margin:46px 0 12px}
+main h3{font:600 22px/1.2 var(--f);margin:36px 0 8px}
+h3.bh{border-left:9px solid var(--c);padding:3px 0 3px 12px}
+main h4{font:600 16px var(--f);margin:16px 0 6px}
+main p,main li{max-width:78ch}main p{margin:10px 0}
+.tw{overflow-x:auto;margin:10px 0}
+main table{border-collapse:collapse;background:var(--tb);font-size:15px}
+main td,main th{border:1px solid var(--ln);padding:6px 11px;text-align:left;vertical-align:top}
+main thead th{background:var(--hd);font-family:var(--f)}
+main tbody th{font-weight:400;white-space:nowrap}main th strong{font-weight:600}
+.cg{min-width:min(100%,560px)}.cg td{min-width:120px}
+main .cur{background:var(--hi)}
+.scn .off{color:var(--mut)}.scn .on{font-weight:600}
+.gl td:first-child{font-weight:600}
+@media(max-width:640px){#bar button:not([aria-pressed=true]) span{display:none}#bar button{flex:0 0 auto;padding-right:6px}main tbody th{white-space:normal}}
+@media print{:root{--pg:#fff;--ink:#000;--tb:#fff;--hd:#eee;--hi:transparent}#bar,nav,#det,.key{display:none}#rig{print-color-adjust:exact;-webkit-print-color-adjust:exact}.gs svg{min-width:0}body{font-size:11pt}tr,h2,h3,h4{break-inside:avoid;break-after:auto}h2,h3,h4{break-after:avoid}main table{font-size:9pt}header.in{padding:0 0 12px}}
+</style></head><body>
+<header class="in"><div><h1>Yeti in the Garden</h1><p>Amon Düül II-style psych/space prog, Standard 6</p></div></header>
+<div id="bar"><div class="in" role="group" aria-label="Scene"><button type="button" data-n="1" aria-pressed="false"><b>1</b><span>Chamsin Riff</span></button><button type="button" data-n="2" aria-pressed="false"><b>2</b><span>Archangel Thunderbird</span></button><button type="button" data-n="3" aria-pressed="false"><b>3</b><span>Deertone Ascension</span></button><button type="button" data-n="4" aria-pressed="false"><b>4</b><span>Phallus Dei Dreaming</span></button></div></div>
+<section id="rig"><div class="in">
+<p id="info" aria-live="polite"></p>
+<div class="gs"><svg viewBox="0 0 1324 414" role="group" aria-label="Preset grid, 14 columns by 6 rows"><text class="ax" x="76.0" y="16">1</text><text class="ax" x="168.0" y="16">2</text><text class="ax" x="260.0" y="16">3</text><text class="ax" x="352.0" y="16">4</text><text class="ax" x="444.0" y="16">5</text><text class="ax" x="536.0" y="16">6</text><text class="ax" x="628.0" y="16">7</text><text class="ax" x="720.0" y="16">8</text><text class="ax" x="812.0" y="16">9</text><text class="ax" x="904.0" y="16">10</text><text class="ax" x="996.0" y="16">11</text><text class="ax" x="1088.0" y="16">12</text><text class="ax" x="1180.0" y="16">13</text><text class="ax" x="1272.0" y="16">14</text><text class="ax" x="14" y="62.0">1</text><text class="ax" x="14" y="126.0">2</text><text class="ax" x="14" y="190.0">3</text><text class="ax" x="14" y="254.0">4</text><text class="ax" x="14" y="318.0">5</text><text class="ax" x="14" y="382.0">6</text><rect class="em" x="43.0" y="35.0" width="66" height="46" rx="4"/><rect class="em" x="135.0" y="35.0" width="66" height="46" rx="4"/><rect class="em" x="227.0" y="35.0" width="66" height="46" rx="4"/><rect class="em" x="319.0" y="35.0" width="66" height="46" rx="4"/><rect class="em" x="411.0" y="35.0" width="66" height="46" rx="4"/><rect class="em" x="503.0" y="35.0" width="66" height="46" rx="4"/><rect class="em" x="595.0" y="35.0" width="66" height="46" rx="4"/><rect class="em" x="687.0" y="35.0" width="66" height="46" rx="4"/><rect class="em" x="779.0" y="35.0" width="66" height="46" rx="4"/><rect class="em" x="871.0" y="35.0" width="66" height="46" rx="4"/><rect class="em" x="963.0" y="35.0" width="66" height="46" rx="4"/><rect class="em" x="1055.0" y="35.0" width="66" height="46" rx="4"/><rect class="em" x="1147.0" y="35.0" width="66" height="46" rx="4"/><rect class="em" x="1239.0" y="35.0" width="66" height="46" rx="4"/><rect class="sh" x="227.0" y="99.0" width="66" height="46" rx="4"/><rect class="sh" x="411.0" y="99.0" width="66" height="46" rx="4"/><rect class="sh" x="595.0" y="99.0" width="66" height="46" rx="4"/><rect class="sh" x="779.0" y="99.0" width="66" height="46" rx="4"/><rect class="sh" x="1055.0" y="99.0" width="66" height="46" rx="4"/><rect class="sh" x="1147.0" y="99.0" width="66" height="46" rx="4"/><rect class="em" x="43.0" y="163.0" width="66" height="46" rx="4"/><rect class="em" x="135.0" y="163.0" width="66" height="46" rx="4"/><rect class="em" x="227.0" y="163.0" width="66" height="46" rx="4"/><rect class="em" x="319.0" y="163.0" width="66" height="46" rx="4"/><rect class="em" x="411.0" y="163.0" width="66" height="46" rx="4"/><rect class="em" x="503.0" y="163.0" width="66" height="46" rx="4"/><rect class="em" x="595.0" y="163.0" width="66" height="46" rx="4"/><rect class="em" x="687.0" y="163.0" width="66" height="46" rx="4"/><rect class="em" x="779.0" y="163.0" width="66" height="46" rx="4"/><rect class="em" x="871.0" y="163.0" width="66" height="46" rx="4"/><rect class="em" x="963.0" y="163.0" width="66" height="46" rx="4"/><rect class="em" x="1055.0" y="163.0" width="66" height="46" rx="4"/><rect class="em" x="1147.0" y="163.0" width="66" height="46" rx="4"/><rect class="em" x="1239.0" y="163.0" width="66" height="46" rx="4"/><rect class="em" x="43.0" y="227.0" width="66" height="46" rx="4"/><rect class="em" x="135.0" y="227.0" width="66" height="46" rx="4"/><rect class="em" x="319.0" y="227.0" width="66" height="46" rx="4"/><rect class="em" x="503.0" y="227.0" width="66" height="46" rx="4"/><rect class="em" x="595.0" y="227.0" width="66" height="46" rx="4"/><rect class="em" x="687.0" y="227.0" width="66" height="46" rx="4"/><rect class="em" x="779.0" y="227.0" width="66" height="46" rx="4"/><rect class="em" x="871.0" y="227.0" width="66" height="46" rx="4"/><rect class="em" x="963.0" y="227.0" width="66" height="46" rx="4"/><rect class="em" x="1055.0" y="227.0" width="66" height="46" rx="4"/><rect class="em" x="1147.0" y="227.0" width="66" height="46" rx="4"/><rect class="em" x="1239.0" y="227.0" width="66" height="46" rx="4"/><rect class="sh" x="135.0" y="291.0" width="66" height="46" rx="4"/><rect class="sh" x="227.0" y="291.0" width="66" height="46" rx="4"/><rect class="sh" x="319.0" y="291.0" width="66" height="46" rx="4"/><rect class="sh" x="411.0" y="291.0" width="66" height="46" rx="4"/><rect class="sh" x="503.0" y="291.0" width="66" height="46" rx="4"/><rect class="sh" x="595.0" y="291.0" width="66" height="46" rx="4"/><rect class="sh" x="687.0" y="291.0" width="66" height="46" rx="4"/><rect class="sh" x="779.0" y="291.0" width="66" height="46" rx="4"/><rect class="sh" x="871.0" y="291.0" width="66" height="46" rx="4"/><rect class="sh" x="963.0" y="291.0" width="66" height="46" rx="4"/><rect class="sh" x="1055.0" y="291.0" width="66" height="46" rx="4"/><rect class="sh" x="1147.0" y="291.0" width="66" height="46" rx="4"/><rect class="em" x="43.0" y="355.0" width="66" height="46" rx="4"/><rect class="em" x="135.0" y="355.0" width="66" height="46" rx="4"/><rect class="em" x="227.0" y="355.0" width="66" height="46" rx="4"/><rect class="em" x="319.0" y="355.0" width="66" height="46" rx="4"/><rect class="em" x="411.0" y="355.0" width="66" height="46" rx="4"/><rect class="em" x="503.0" y="355.0" width="66" height="46" rx="4"/><rect class="em" x="595.0" y="355.0" width="66" height="46" rx="4"/><rect class="em" x="687.0" y="355.0" width="66" height="46" rx="4"/><rect class="em" x="779.0" y="355.0" width="66" height="46" rx="4"/><rect class="em" x="871.0" y="355.0" width="66" height="46" rx="4"/><rect class="em" x="963.0" y="355.0" width="66" height="46" rx="4"/><rect class="em" x="1055.0" y="355.0" width="66" height="46" rx="4"/><rect class="em" x="1147.0" y="355.0" width="66" height="46" rx="4"/><rect class="em" x="1239.0" y="355.0" width="66" height="46" rx="4"/><path class="w" d="M76.0 122.0H1272.0"/><path class="w" d="M76.0 314.0H1272.0"/><path class="j" d="M1272.0 145.0V154.0H76.0V284.0"/><path class="jh" d="M71.0 282.0h10l-5 8z"/><path class="w br" data-w="delay-1" d="M191.0 314.0C227.0 314.0 201.0 250.0 227.0 250.0M293.0 250.0C319.0 250.0 293.0 314.0 329.0 314.0"/><path class="w br" data-w="reverb-1" d="M375.0 314.0C411.0 314.0 385.0 250.0 411.0 250.0M477.0 250.0C503.0 250.0 477.0 314.0 513.0 314.0"/><g id="g-in-1" class="b" data-id="in-1" tabindex="0" role="button" aria-label="In 1" style="--c:#5a6fe0"><rect class="hit" x="39.0" y="95.0" width="74" height="54" rx="7"/><rect class="bk" x="43.0" y="99.0" width="66" height="46" rx="4"/><text class="bl" x="76.0" y="127.0">In 1</text></g><g id="g-looper" class="q" aria-hidden="true" style="--c:#4d99a8"><rect class="hit" x="131.0" y="95.0" width="74" height="54" rx="7"/><rect class="bk" x="135.0" y="99.0" width="66" height="46" rx="4"/><text class="bl" x="168.0" y="127.0">Looper</text></g><g id="g-drive-1" class="b" data-id="drive-1" tabindex="0" role="button" aria-label="Drive 1" style="--c:#d8473f"><rect class="hit" x="315.0" y="95.0" width="74" height="54" rx="7"/><rect class="bk" x="319.0" y="99.0" width="66" height="46" rx="4"/><text class="bl" x="352.0" y="119.0">Drive</text><text class="bc" x="352.0" y="137.0"></text></g><g id="g-amp-1" class="b" data-id="amp-1" tabindex="0" role="button" aria-label="Amp 1" style="--c:#d9a520"><rect class="hit" x="499.0" y="95.0" width="74" height="54" rx="7"/><rect class="bk" x="503.0" y="99.0" width="66" height="46" rx="4"/><text class="bl" x="536.0" y="119.0">Amp</text><text class="bc" x="536.0" y="137.0"></text></g><g id="g-cab-1" class="b" data-id="cab-1" tabindex="0" role="button" aria-label="Cab 1" style="--c:#7f98a3"><rect class="hit" x="683.0" y="95.0" width="74" height="54" rx="7"/><rect class="bk" x="687.0" y="99.0" width="66" height="46" rx="4"/><text class="bl" x="720.0" y="119.0">Cab</text><text class="bc" x="720.0" y="137.0"></text></g><g id="g-chorus-1" class="b" data-id="chorus-1" tabindex="0" role="button" aria-label="Chorus 1" style="--c:#4fb58f"><rect class="hit" x="867.0" y="95.0" width="74" height="54" rx="7"/><rect class="bk" x="871.0" y="99.0" width="66" height="46" rx="4"/><text class="bl" x="904.0" y="119.0">Chorus</text><text class="bc" x="904.0" y="137.0"></text></g><g id="g-rotary-1" class="b" data-id="rotary-1" tabindex="0" role="button" aria-label="Rotary 1" style="--c:#c9785a"><rect class="hit" x="959.0" y="95.0" width="74" height="54" rx="7"/><rect class="bk" x="963.0" y="99.0" width="66" height="46" rx="4"/><text class="bl" x="996.0" y="119.0">Rotary</text><text class="bc" x="996.0" y="137.0"></text></g><g id="g-send" class="b" data-id="send" tabindex="0" role="button" aria-label="Send" style="--c:#b06a72"><rect class="hit" x="1235.0" y="95.0" width="74" height="54" rx="7"/><rect class="bk" x="1239.0" y="99.0" width="66" height="46" rx="4"/><text class="bl" x="1272.0" y="127.0">Send</text></g><g id="g-delay-1" class="b" data-id="delay-1" tabindex="0" role="button" aria-label="Delay 1" style="--c:#4689dc"><rect class="hit" x="223.0" y="223.0" width="74" height="54" rx="7"/><rect class="bk" x="227.0" y="227.0" width="66" height="46" rx="4"/><text class="bl" x="260.0" y="247.0">Delay</text><text class="bc" x="260.0" y="265.0"></text></g><g id="g-reverb-1" class="b" data-id="reverb-1" tabindex="0" role="button" aria-label="Reverb 1" style="--c:#a472d6"><rect class="hit" x="407.0" y="223.0" width="74" height="54" rx="7"/><rect class="bk" x="411.0" y="227.0" width="66" height="46" rx="4"/><text class="bl" x="444.0" y="247.0">Reverb</text><text class="bc" x="444.0" y="265.0"></text></g><g id="g-return" class="b" data-id="return" tabindex="0" role="button" aria-label="Return" style="--c:#b06a72"><rect class="hit" x="39.0" y="287.0" width="74" height="54" rx="7"/><rect class="bk" x="43.0" y="291.0" width="66" height="46" rx="4"/><text class="bl" x="76.0" y="319.0">Return</text></g><g id="g-out-1" class="b" data-id="out-1" tabindex="0" role="button" aria-label="Out 1" style="--c:#3fae6a"><rect class="hit" x="1235.0" y="287.0" width="74" height="54" rx="7"/><rect class="bk" x="1239.0" y="291.0" width="66" height="46" rx="4"/><text class="bl" x="1272.0" y="319.0">Out 1</text></g></svg></div>
+<p class="key">Pick a scene to see what is on and which channel each block uses. Select a block for its settings. Dashed blocks are off. The pink dotted line is the Send feeding the Return.</p>
+<div id="det" aria-live="polite"></div>
+</div></section>
+<nav class="in" aria-label="Contents"><a href="#at-a-glance">At a glance</a><a href="#guitar">Guitar</a><a href="#where-the-tone-comes-from">Where the tone comes from</a><a href="#signal-chain">Signal chain</a><a href="#build-order">Build order</a><a href="#blocks">Blocks</a><a href="#scenes">Scenes</a><a href="#dialing-it-in">Dialing it in</a><a href="#what-i-could-and-couldnt-confirm">What I could and couldn&#x27;t confirm</a><a href="#sources">Sources</a></nav>
+<main class="in"><h2 id="at-a-glance">At a glance</h2>
+<div class="tw" tabindex="0"><table class="gl">
+
+<tbody>
+<tr>
+<td>Sound</td>
+<td>Fuzz-forward British amp rock that drifts into chorused, swirling psych passages</td>
+</tr>
+<tr>
+<td>Guitar</td>
+<td>Kiesel Delos</td>
+</tr>
+<tr>
+<td>Tuning</td>
+<td>Standard 6: E A D G B E</td>
+</tr>
+<tr>
+<td>Strings</td>
+<td>09-42</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>33.02 with DynaCab pack 1.10</td>
+</tr>
+<tr>
+<td>Scenes</td>
+<td>4: Rhythm, Rhythm Variation, Lead, Clean / Ambient</td>
+</tr>
+<tr>
+<td>Blocks</td>
+<td>Drive, Amp, Cab, Chorus, Rotary, Delay, Reverb</td>
+</tr>
+</tbody>
+</table></div>
+<p>Built against <strong>Axe-Fx III firmware 33.02</strong>, the current public release. Firmware 34.00 is in public beta and changes the Amp block's modeling, so re-check Gain and Master Volume by ear if you move to it. Firmware 33.00 remastered most drive models, so select each fuzz fresh and reset the channel before entering these values.</p>
+<p>These are starting points. They have not been auditioned on your unit, so trust your ears over the numbers.</p>
+<h2 id="guitar">Guitar</h2>
+<p><strong>Kiesel Delos</strong> (White with Blue Pickguard): alder body, rosewood board, 25.5" scale, tremolo, HHH Seymour Duncan rails (Hot Rails bridge, Vintage Rails middle, Cool Rails neck), strung 09-42 in E A D G B E.</p>
+<ul>
+<li>This genre needs one guitar with a split personality: fuzzed-out riffing on the bridge, then glassy, swirling cleans on the neck and middle, often in the same song. An alder Strat body, 25.5" scale, a trem and three single-coil-sized pickups cover both.</li>
+<li>The hot Hot Rails bridge punches the Bender Fuzz in Scenes 1 and 2 without collapsing.</li>
+<li>The Vintage Rails middle and Cool Rails neck carry the chorus and rotary textures in Scene 4. They are hum-cancelling, which matters there: a true single coil would hum audibly through that much chorus, rotary, delay and reverb.</li>
+</ul>
+<h3 id="alternates">Alternates</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Guitar</th>
+<th>Specs</th>
+<th>Pick it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kiesel A2 "Orange / Red Burst Flame"</strong></td>
+<td>Mahogany body, flamed maple top, pale moon ebony board, 25.5", 12"-16" radius, HSS: Beryllium bridge and two Kiesel Mark's Single Coils, fixed bridge, 10-46, E A D G B E</td>
+<td>Scene 4 with true single-coil glass instead of rails. The mahogany adds warmth. No trem</td>
+</tr>
+<tr>
+<td><strong>Kiesel K</strong></td>
+<td>Chambered mahogany body, spalted maple top, 25.5", Thorium bridge / Empyrean neck, fixed bridge, 09-46, E A D G B E</td>
+<td>Scene 3. Mahogany and chambering turn the PI Fuzz from a thin buzz into a thick, sustained scream, with a resonant bloom under long notes that a solid body doesn't give</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="settings-by-guitar-and-pickup">Settings by guitar and pickup</h3>
+<p>Fuzz circuits react to input level more than any other drive type, so the pickup position matters as much as the guitar.</p>
+<ol>
+<li><strong>Delos bridge (16.6 kΩ), Scenes 1 and 2:</strong> leave Drive 1 as written.</li>
+<li><strong>Delos middle (2.5 kΩ) or neck (9.8 kΩ):</strong> the Bender Fuzz sees far less signal and goes soft and gated. Raise Drive 1 Drive toward 7.0 to saturate it, or leave it and use the gated character on purpose.</li>
+<li><strong>Delos neck, Scene 4:</strong> the Cool Rails is a touch darker than a true single coil. Raise Amp Channel D Treble from 5.5 to about 6.0. On the A2, leave it at 5.5; its single coils are already bright.</li>
+<li><strong>Kiesel K, Scene 3:</strong> use the neck pickup and lower the PI Fuzz Drive from 6.5 to 5.5. A Big Muff-style circuit fed by a hot bridge humbucker turns to mud; a warm neck pickup at moderate drive gives the sustained scream.</li>
+<li><strong>Any guitar:</strong> the volume knob is your most useful control. Set the fuzz where it sounds right wide open, then roll back to about 7 for passages that need to breathe.</li>
+</ol>
+<h2 id="where-the-tone-comes-from">Where the tone comes from</h2>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>What they used</th>
+<th>What this preset uses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core guitar sound of <em>Phallus Dei</em>, <em>Yeti</em> and <em>Tanz der Lemminge</em></td>
+<td>Raw, fuzz-forward British-amp rock. Exact amps and pedals are not reliably documented</td>
+<td>PLEXI 100W HIGH throughout: open, hard-pushing and slightly wild</td>
+</tr>
+<tr>
+<td>Rhythm fuzz</td>
+<td>Not documented</td>
+<td>Bender Fuzz: gritty, scooped-mid and period-correct with a Plexi-style stack</td>
+</tr>
+<tr>
+<td>Lead fuzz</td>
+<td>Not documented</td>
+<td>PI Fuzz: thicker, Big Muff-style sustain</td>
+</tr>
+<tr>
+<td>Ritual, floating passages</td>
+<td>Not documented</td>
+<td>Chorus and Rotary stacked for a slightly unstable swirl</td>
+</tr>
+</tbody>
+</table></div>
+<p>Guitarists Chris Karrer and John Weinzierl left little verifiable gear information, so the models here are chosen to match the sound on the records, not a documented rig. Compared with the Hawkwind preset's leaner amp and motorik lock-groove, this one is looser and more restless, swinging between driving fuzz riffs and freakier breakdowns.</p>
+<h2 id="signal-chain">Signal chain</h2>
+
+<p>This preset uses your starting template, and the map at the top of the page shows where every block goes. The dry guitar runs along row 2 to the Send, comes back at the Return on row 5, and carries on to Out 1. Delay 1 and Reverb 1 sit on row 4, each in parallel with that row 5 line.</p>
+<p><strong>Cables</strong></p>
+<ol>
+<li><strong>Row 2:</strong> run a straight line from In 1 (column 1) to Send (column 14). Place Drive 1 in column 4, Amp 1 in 6, Cab 1 in 8, Chorus 1 in 10 and Rotary 1 in 11.</li>
+<li><strong>Row 5:</strong> run a straight line from Return (column 1) to Out 1 (column 14).</li>
+<li><strong>Delay 1 (row 4, column 3):</strong> cable in from the row 5 shunt in column 2, and out to the row 5 shunt in column 4.</li>
+<li><strong>Reverb 1 (row 4, column 5):</strong> cable in from the row 5 shunt in column 4, and out to the row 5 shunt in column 6.</li>
+</ol>
+<p><strong>Why parallel:</strong> the dry guitar stays at the same level however wet a scene gets, and each effect rejoins row 5 before the next one branches off, so each still feeds the next.</p>
+<p><strong>Rules for every row 4 block:</strong></p>
+<ul>
+<li><strong>Mix 100%</strong>, so no dry signal passes through the block and doubles the row 5 line.</li>
+<li><strong>Level</strong> sets how much of the effect you hear.</li>
+<li><strong>Bypass Mode: Mute In</strong>, so turning a block off lets its tail ring out. Never use Thru here, because a bypassed block would add a second copy of the dry guitar.</li>
+</ul>
+<p><strong>Alternative:</strong> turn on Kill Dry in each row 4 block that has it, leave Level at 0 dB and set the amount with Mix. Pick one method and use it throughout.</p>
+<p>Chorus and Rotary stay in series on row 2, because the swirl has to move the whole guitar sound.</p>
+<h2 id="build-order">Build order</h2>
+<ol>
+<li>Start from your template, then place and cable the blocks as shown in the map.</li>
+<li>For each block, pick the Type on each channel first, reset the channel, then enter the values from its grid.</li>
+<li>Set each scene's on/off states and channels from the Scenes section.</li>
+<li>Match levels, then work through Dialing it in.</li>
+</ol>
+<h2 id="blocks">Blocks</h2>
+<p>Channels run across the top and settings down the side. <strong>Default</strong> means leave the control where the model loads it. Channels not shown are unused and free for your own variations. A dash means there is nothing to set or explain.</p>
+<h3 class="bh" id="block-drive-1" style="--c:#d8473f">Drive 1</h3>
+<h4>Settings</h4>
+<div class="tw" tabindex="0"><table class="cg" data-b="drive-1">
+<thead>
+<tr>
+<th scope="col">Channel</th>
+<th data-ch="A">A</th>
+<th data-ch="B">B</th>
+<th data-ch="C">C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Used in scenes</strong></th>
+<td data-ch="A">1</td>
+<td data-ch="B">2</td>
+<td data-ch="C">3</td>
+</tr>
+<tr>
+<th scope="row"><strong>Type</strong></th>
+<td data-ch="A">Bender Fuzz</td>
+<td data-ch="B">Bender Fuzz</td>
+<td data-ch="C">PI Fuzz</td>
+</tr>
+<tr>
+<th scope="row">Drive</th>
+<td data-ch="A">5.5</td>
+<td data-ch="B">6.5</td>
+<td data-ch="C">6.5</td>
+</tr>
+<tr>
+<th scope="row">Tone</th>
+<td data-ch="A">Default</td>
+<td data-ch="B">Default</td>
+<td data-ch="C">6.0</td>
+</tr>
+<tr>
+<th scope="row">Level</th>
+<td data-ch="A">5.0</td>
+<td data-ch="B">5.0</td>
+<td data-ch="C">6.5</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Why</h4>
+<div class="tw" tabindex="0"><table class="cg" data-b="drive-1">
+<thead>
+<tr>
+<th scope="col">Channel</th>
+<th data-ch="A">A</th>
+<th data-ch="B">B</th>
+<th data-ch="C">C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Drive</th>
+<td data-ch="A">Gritty, more scooped than a Fuzz Face</td>
+<td data-ch="B">More push than Scene 1</td>
+<td data-ch="C">Thick, sustained Big Muff-style fuzz</td>
+</tr>
+<tr>
+<th scope="row">Tone</th>
+<td data-ch="A">-</td>
+<td data-ch="B">-</td>
+<td data-ch="C">Keeps enough top end to avoid the classic Muff scoop-out under a Plexi</td>
+</tr>
+<tr>
+<th scope="row">Level</th>
+<td data-ch="A">About unity; lets the amp carry the rest of the gain</td>
+<td data-ch="B">Same as A</td>
+<td data-ch="C">Lead boost</td>
+</tr>
+</tbody>
+</table></div>
+<p>Off in Scene 4, where the amp stays close to clean.</p>
+<h3 class="bh" id="block-amp-1" style="--c:#d9a520">Amp 1</h3>
+<h4>Settings</h4>
+<div class="tw" tabindex="0"><table class="cg" data-b="amp-1">
+<thead>
+<tr>
+<th scope="col">Channel</th>
+<th data-ch="A">A</th>
+<th data-ch="B">B</th>
+<th data-ch="C">C</th>
+<th data-ch="D">D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Used in scenes</strong></th>
+<td data-ch="A">1</td>
+<td data-ch="B">2</td>
+<td data-ch="C">3</td>
+<td data-ch="D">4</td>
+</tr>
+<tr>
+<th scope="row"><strong>Type</strong></th>
+<td data-ch="A">PLEXI 100W HIGH</td>
+<td data-ch="B">PLEXI 100W HIGH</td>
+<td data-ch="C">PLEXI 100W HIGH</td>
+<td data-ch="D">PLEXI 100W HIGH</td>
+</tr>
+<tr>
+<th scope="row"><strong>Role</strong></th>
+<td data-ch="A">Rhythm</td>
+<td data-ch="B">Rhythm variation</td>
+<td data-ch="C">Lead</td>
+<td data-ch="D">Clean / ambient</td>
+</tr>
+<tr>
+<th scope="row"><strong>Based on</strong></th>
+<td data-ch="A">1969 Marshall 100W Plexi</td>
+<td data-ch="B">1969 Marshall 100W Plexi</td>
+<td data-ch="C">1969 Marshall 100W Plexi</td>
+<td data-ch="D">1969 Marshall 100W Plexi</td>
+</tr>
+<tr>
+<th scope="row">Gain</th>
+<td data-ch="A">5.0</td>
+<td data-ch="B">6.0</td>
+<td data-ch="C">7.5</td>
+<td data-ch="D">2.5</td>
+</tr>
+<tr>
+<th scope="row">Bass</th>
+<td data-ch="A">5.0</td>
+<td data-ch="B">5.5</td>
+<td data-ch="C">5.0</td>
+<td data-ch="D">5.5</td>
+</tr>
+<tr>
+<th scope="row">Treble</th>
+<td data-ch="A">6.0</td>
+<td data-ch="B">6.0</td>
+<td data-ch="C">6.5</td>
+<td data-ch="D">5.5</td>
+</tr>
+<tr>
+<th scope="row">Master Volume</th>
+<td data-ch="A">6.5</td>
+<td data-ch="B">7.0</td>
+<td data-ch="C">7.5</td>
+<td data-ch="D">5.5</td>
+</tr>
+<tr>
+<th scope="row">Level</th>
+<td data-ch="A">Reference</td>
+<td data-ch="B">Match A by ear</td>
+<td data-ch="C">1-2 dB above A</td>
+<td data-ch="D">Match A by ear, or slightly under</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Why</h4>
+<div class="tw" tabindex="0"><table class="cg" data-b="amp-1">
+<thead>
+<tr>
+<th scope="col">Channel</th>
+<th data-ch="A">A</th>
+<th data-ch="B">B</th>
+<th data-ch="C">C</th>
+<th data-ch="D">D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Gain</th>
+<td data-ch="A">Open Plexi breakup, driving but controlled</td>
+<td data-ch="B">Fuller push than Scene 1</td>
+<td data-ch="C">Maximum sustain for extended lead lines</td>
+<td data-ch="D">Just past clean, with a whisper of valve grit</td>
+</tr>
+<tr>
+<th scope="row">Bass</th>
+<td data-ch="A">Kept tight for riff clarity</td>
+<td data-ch="B">Slightly fuller low end</td>
+<td data-ch="C">Tightened so the PI Fuzz's low mids don't get muddy</td>
+<td data-ch="D">Fuller, more spacious base tone</td>
+</tr>
+<tr>
+<th scope="row">Treble</th>
+<td data-ch="A">Pick attack cuts through the fuzz</td>
+<td data-ch="B">Keeps clarity under the added chorus</td>
+<td data-ch="C">Cuts through the denser fuzz</td>
+<td data-ch="D">Softer than the driven scenes</td>
+</tr>
+<tr>
+<th scope="row">Master Volume</th>
+<td data-ch="A">Reference setting</td>
+<td data-ch="B">Louder, harder-pushed section</td>
+<td data-ch="C">Sits on top of the mix</td>
+<td data-ch="D">Quieter, so the scene breathes</td>
+</tr>
+<tr>
+<th scope="row">Level</th>
+<td data-ch="A">Match scenes here; Master Volume also changes the tone</td>
+<td data-ch="B">Same as A</td>
+<td data-ch="C">Lead lift</td>
+<td data-ch="D">This scene can sit a little lower</td>
+</tr>
+</tbody>
+</table></div>
+<p>The real amp has no master volume, and such models load with Master Volume at 10. Setting it lower here is deliberate: it eases the power-amp breakup so the fuzz stays clear.</p>
+<h3 class="bh" id="block-cab-1" style="--c:#7f98a3">Cab 1</h3>
+<p>DynaCab mode. Position runs 0 (cap, brightest) to 10 (cone edge, darkest). Distance is in cm, 0-24.</p>
+<h4>Settings</h4>
+<div class="tw" tabindex="0"><table class="cg" data-b="cab-1">
+<thead>
+<tr>
+<th scope="col">Channel</th>
+<th data-ch="A">A</th>
+<th data-ch="B">B</th>
+<th data-ch="C">C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Used in scenes</strong></th>
+<td data-ch="A">1, 2</td>
+<td data-ch="B">3</td>
+<td data-ch="C">4</td>
+</tr>
+<tr>
+<th scope="row"><strong>Slot 1: Cab</strong></th>
+<td data-ch="A">4x12 1960TV</td>
+<td data-ch="B">4x12 1960TV</td>
+<td data-ch="C">4x12 1960TV</td>
+</tr>
+<tr>
+<th scope="row">Slot 1: Mic</th>
+<td data-ch="A">Dynamic 1</td>
+<td data-ch="B">Dynamic 1</td>
+<td data-ch="C">Condenser</td>
+</tr>
+<tr>
+<th scope="row">Slot 1: Position</th>
+<td data-ch="A">3.0</td>
+<td data-ch="B">3.5</td>
+<td data-ch="C">6.5</td>
+</tr>
+<tr>
+<th scope="row">Slot 1: Distance</th>
+<td data-ch="A">1.2 cm</td>
+<td data-ch="B">2.2 cm</td>
+<td data-ch="C">13.0 cm</td>
+</tr>
+<tr>
+<th scope="row">Slot 1: Level</th>
+<td data-ch="A">0 dB</td>
+<td data-ch="B">0 dB</td>
+<td data-ch="C">0 dB</td>
+</tr>
+<tr>
+<th scope="row"><strong>Slot 2: Cab</strong></th>
+<td data-ch="A">4x12 1960TV</td>
+<td data-ch="B">4x12 1960TV</td>
+<td data-ch="C">Off</td>
+</tr>
+<tr>
+<th scope="row">Slot 2: Mic</th>
+<td data-ch="A">Ribbon</td>
+<td data-ch="B">Ribbon</td>
+<td data-ch="C">-</td>
+</tr>
+<tr>
+<th scope="row">Slot 2: Position</th>
+<td data-ch="A">5.0</td>
+<td data-ch="B">5.0</td>
+<td data-ch="C">-</td>
+</tr>
+<tr>
+<th scope="row">Slot 2: Distance</th>
+<td data-ch="A">5.0 cm</td>
+<td data-ch="B">8.5 cm</td>
+<td data-ch="C">-</td>
+</tr>
+<tr>
+<th scope="row">Slot 2: Level</th>
+<td data-ch="A">-5 dB</td>
+<td data-ch="B">-5 dB</td>
+<td data-ch="C">-</td>
+</tr>
+<tr>
+<th scope="row">Auto Align</th>
+<td data-ch="A">Run</td>
+<td data-ch="B">Run</td>
+<td data-ch="C">Not needed</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Why</h4>
+<div class="tw" tabindex="0"><table class="cg" data-b="cab-1">
+<thead>
+<tr>
+<th scope="col">Channel</th>
+<th data-ch="A">A</th>
+<th data-ch="B">B</th>
+<th data-ch="C">C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Slot 1: Cab</strong></th>
+<td data-ch="A">Marshall-style 4x12, a stand-in for a Plexi-era rig</td>
+<td data-ch="B">Same as A</td>
+<td data-ch="C">Same as A</td>
+</tr>
+<tr>
+<th scope="row">Slot 1: Mic</th>
+<td data-ch="A">Tight and forward for driving riffs</td>
+<td data-ch="B">Same as A</td>
+<td data-ch="C">Open, airy top end</td>
+</tr>
+<tr>
+<th scope="row">Slot 1: Position</th>
+<td data-ch="A">Just off the cap keeps the bite</td>
+<td data-ch="B">Slightly darker under the thicker fuzz</td>
+<td data-ch="C">Darker and softer</td>
+</tr>
+<tr>
+<th scope="row">Slot 1: Distance</th>
+<td data-ch="A">Close and direct</td>
+<td data-ch="B">Backed off, so it is smoother under long sustain</td>
+<td data-ch="C">Sits back so chorus, rotary and reverb carry the scene</td>
+</tr>
+<tr>
+<th scope="row"><strong>Slot 2: Cab</strong></th>
+<td data-ch="A">Same cab as slot 1 with a second mic</td>
+<td data-ch="B">Same as A</td>
+<td data-ch="C">-</td>
+</tr>
+<tr>
+<th scope="row">Slot 2: Mic</th>
+<td data-ch="A">Adds body</td>
+<td data-ch="B">Same as A</td>
+<td data-ch="C">-</td>
+</tr>
+<tr>
+<th scope="row">Slot 2: Position</th>
+<td data-ch="A">Darker spot than slot 1</td>
+<td data-ch="B">Same as A</td>
+<td data-ch="C">-</td>
+</tr>
+<tr>
+<th scope="row">Slot 2: Distance</th>
+<td data-ch="A">Farther than slot 1, so it adds body, not attack</td>
+<td data-ch="B">Backed off to match slot 1</td>
+<td data-ch="C">-</td>
+</tr>
+<tr>
+<th scope="row">Slot 2: Level</th>
+<td data-ch="A">Keeps slot 1's attack in charge</td>
+<td data-ch="B">Same as A</td>
+<td data-ch="C">-</td>
+</tr>
+<tr>
+<th scope="row">Auto Align</th>
+<td data-ch="A">Two mics are blended</td>
+<td data-ch="B">Same as A</td>
+<td data-ch="C">Only one mic in use</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fractal doesn't publish which speakers are in each DynaCab, so audition this one by ear. On the firmware 34.00 beta with Dyna-Cabs 1.11, 4x12 Basketweave T1511 (Pre-Rola) is worth trying instead.</p>
+<h3 class="bh" id="block-chorus-1" style="--c:#4fb58f">Chorus 1</h3>
+<h4>Settings</h4>
+<div class="tw" tabindex="0"><table class="cg" data-b="chorus-1">
+<thead>
+<tr>
+<th scope="col">Channel</th>
+<th data-ch="A">A</th>
+<th data-ch="B">B</th>
+<th data-ch="C">C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Used in scenes</strong></th>
+<td data-ch="A">2</td>
+<td data-ch="B">3</td>
+<td data-ch="C">4</td>
+</tr>
+<tr>
+<th scope="row"><strong>Type</strong></th>
+<td data-ch="A">Analog Stereo</td>
+<td data-ch="B">Analog Stereo</td>
+<td data-ch="C">Analog Stereo</td>
+</tr>
+<tr>
+<th scope="row">Rate</th>
+<td data-ch="A">0.5 Hz</td>
+<td data-ch="B">0.7 Hz</td>
+<td data-ch="C">0.4 Hz</td>
+</tr>
+<tr>
+<th scope="row">Depth</th>
+<td data-ch="A">30%</td>
+<td data-ch="B">40%</td>
+<td data-ch="C">55%</td>
+</tr>
+<tr>
+<th scope="row">Mix</th>
+<td data-ch="A">20%</td>
+<td data-ch="B">25%</td>
+<td data-ch="C">40%</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Why</h4>
+<div class="tw" tabindex="0"><table class="cg" data-b="chorus-1">
+<thead>
+<tr>
+<th scope="col">Channel</th>
+<th data-ch="A">A</th>
+<th data-ch="B">B</th>
+<th data-ch="C">C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Rate</th>
+<td data-ch="A">Slow movement</td>
+<td data-ch="B">Faster and more disorienting</td>
+<td data-ch="C">Slowest and most lush</td>
+</tr>
+<tr>
+<th scope="row">Depth</th>
+<td data-ch="A">Subtle width</td>
+<td data-ch="B">Wider under the lead</td>
+<td data-ch="C">Deep enough to be a main texture</td>
+</tr>
+<tr>
+<th scope="row">Mix</th>
+<td data-ch="A">Doesn't blur the riff</td>
+<td data-ch="B">More obvious than Scene 2</td>
+<td data-ch="C">A primary texture now, not an accent</td>
+</tr>
+</tbody>
+</table></div>
+<p>Off in Scene 1, which stays dry and driving.</p>
+<h3 class="bh" id="block-rotary-1" style="--c:#c9785a">Rotary 1</h3>
+<h4>Settings</h4>
+<div class="tw" tabindex="0"><table class="cg" data-b="rotary-1">
+<thead>
+<tr>
+<th scope="col">Channel</th>
+<th data-ch="A">A</th>
+<th data-ch="B">B</th>
+<th data-ch="C">C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Used in scenes</strong></th>
+<td data-ch="A">2</td>
+<td data-ch="B">3</td>
+<td data-ch="C">4</td>
+</tr>
+<tr>
+<th scope="row">Rate</th>
+<td data-ch="A">1.0 Hz</td>
+<td data-ch="B">4.0 Hz</td>
+<td data-ch="C">1.3 Hz</td>
+</tr>
+<tr>
+<th scope="row">Hi Depth and Low Depth</th>
+<td data-ch="A">35%</td>
+<td data-ch="B">65%</td>
+<td data-ch="C">60%</td>
+</tr>
+<tr>
+<th scope="row">Mic Distance</th>
+<td data-ch="A">35</td>
+<td data-ch="B">22</td>
+<td data-ch="C">45</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Why</h4>
+<div class="tw" tabindex="0"><table class="cg" data-b="rotary-1">
+<thead>
+<tr>
+<th scope="col">Channel</th>
+<th data-ch="A">A</th>
+<th data-ch="B">B</th>
+<th data-ch="C">C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Rate</th>
+<td data-ch="A">Slow, faint underlying swirl</td>
+<td data-ch="B">Fast, full swirl under the lead</td>
+<td data-ch="C">Slow, ceremonial float</td>
+</tr>
+<tr>
+<th scope="row">Hi Depth and Low Depth</th>
+<td data-ch="A">Background movement</td>
+<td data-ch="B">Extended-jam freakout</td>
+<td data-ch="C">The swirl is a main voice here</td>
+</tr>
+<tr>
+<th scope="row">Mic Distance</th>
+<td data-ch="A">Moderate</td>
+<td data-ch="B">Closer, for a stronger effect</td>
+<td data-ch="C">Farther back, for a gentler sweep</td>
+</tr>
+</tbody>
+</table></div>
+<p>Off in Scene 1.</p>
+<h3 class="bh" id="block-delay-1" style="--c:#4689dc">Delay 1</h3>
+<h4>Settings</h4>
+<div class="tw" tabindex="0"><table class="cg" data-b="delay-1">
+<thead>
+<tr>
+<th scope="col">Channel</th>
+<th data-ch="A">A</th>
+<th data-ch="B">B</th>
+<th data-ch="C">C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Used in scenes</strong></th>
+<td data-ch="A">2</td>
+<td data-ch="B">3</td>
+<td data-ch="C">4</td>
+</tr>
+<tr>
+<th scope="row"><strong>Type</strong></th>
+<td data-ch="A">Ping-Pong</td>
+<td data-ch="B">Ping-Pong</td>
+<td data-ch="C">Ping-Pong</td>
+</tr>
+<tr>
+<th scope="row">Time</th>
+<td data-ch="A">350 ms</td>
+<td data-ch="B">400 ms</td>
+<td data-ch="C">500 ms</td>
+</tr>
+<tr>
+<th scope="row">Feedback</th>
+<td data-ch="A">25%</td>
+<td data-ch="B">35%</td>
+<td data-ch="C">40%</td>
+</tr>
+<tr>
+<th scope="row">Mix</th>
+<td data-ch="A">100%</td>
+<td data-ch="B">100%</td>
+<td data-ch="C">100%</td>
+</tr>
+<tr>
+<th scope="row">Level</th>
+<td data-ch="A">-10.5 dB</td>
+<td data-ch="B">-4.5 dB</td>
+<td data-ch="C">-3 dB</td>
+</tr>
+<tr>
+<th scope="row">Bypass Mode</th>
+<td data-ch="A">Mute In</td>
+<td data-ch="B">Mute In</td>
+<td data-ch="C">Mute In</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Why</h4>
+<div class="tw" tabindex="0"><table class="cg" data-b="delay-1">
+<thead>
+<tr>
+<th scope="col">Channel</th>
+<th data-ch="A">A</th>
+<th data-ch="B">B</th>
+<th data-ch="C">C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Time</th>
+<td data-ch="A">Bouncing echo starts to appear</td>
+<td data-ch="B">Trails extend the lines</td>
+<td data-ch="C">Long, slow bounce</td>
+</tr>
+<tr>
+<th scope="row">Feedback</th>
+<td data-ch="A">A couple of repeats</td>
+<td data-ch="B">More trail behind the lead</td>
+<td data-ch="C">Repeats overlap into the wash</td>
+</tr>
+<tr>
+<th scope="row">Mix</th>
+<td data-ch="A">Wet only; row 5 carries the dry guitar</td>
+<td data-ch="B">Same as A</td>
+<td data-ch="C">Same as A</td>
+</tr>
+<tr>
+<th scope="row">Level</th>
+<td data-ch="A">Light, behind the riff</td>
+<td data-ch="B">Clearly audible under the lead</td>
+<td data-ch="C">Part of the ambient bed</td>
+</tr>
+<tr>
+<th scope="row">Bypass Mode</th>
+<td data-ch="A">Lets the tail ring after a scene change</td>
+<td data-ch="B">Same as A</td>
+<td data-ch="C">Same as A</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="bh" id="block-reverb-1" style="--c:#a472d6">Reverb 1</h3>
+<h4>Settings</h4>
+<div class="tw" tabindex="0"><table class="cg" data-b="reverb-1">
+<thead>
+<tr>
+<th scope="col">Channel</th>
+<th data-ch="A">A</th>
+<th data-ch="B">B</th>
+<th data-ch="C">C</th>
+<th data-ch="D">D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Used in scenes</strong></th>
+<td data-ch="A">1</td>
+<td data-ch="B">2</td>
+<td data-ch="C">3</td>
+<td data-ch="D">4</td>
+</tr>
+<tr>
+<th scope="row"><strong>Type</strong></th>
+<td data-ch="A">Small Chamber</td>
+<td data-ch="B">Small Chamber</td>
+<td data-ch="C">Large Hall</td>
+<td data-ch="D">Large Hall</td>
+</tr>
+<tr>
+<th scope="row">Time</th>
+<td data-ch="A">Default</td>
+<td data-ch="B">Default</td>
+<td data-ch="C">Default</td>
+<td data-ch="D">5 s</td>
+</tr>
+<tr>
+<th scope="row">Mix</th>
+<td data-ch="A">100%</td>
+<td data-ch="B">100%</td>
+<td data-ch="C">100%</td>
+<td data-ch="D">100%</td>
+</tr>
+<tr>
+<th scope="row">Level</th>
+<td data-ch="A">-19 dB</td>
+<td data-ch="B">-15 dB</td>
+<td data-ch="C">-9.5 dB</td>
+<td data-ch="D">-3.5 dB</td>
+</tr>
+<tr>
+<th scope="row">Bypass Mode</th>
+<td data-ch="A">Mute In</td>
+<td data-ch="B">Mute In</td>
+<td data-ch="C">Mute In</td>
+<td data-ch="D">Mute In</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Why</h4>
+<div class="tw" tabindex="0"><table class="cg" data-b="reverb-1">
+<thead>
+<tr>
+<th scope="col">Channel</th>
+<th data-ch="A">A</th>
+<th data-ch="B">B</th>
+<th data-ch="C">C</th>
+<th data-ch="D">D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Time</th>
+<td data-ch="A">-</td>
+<td data-ch="B">-</td>
+<td data-ch="C">-</td>
+<td data-ch="D">The widest, most washed-out reverb in the preset</td>
+</tr>
+<tr>
+<th scope="row">Mix</th>
+<td data-ch="A">Wet only; row 5 carries the dry guitar</td>
+<td data-ch="B">Same as A</td>
+<td data-ch="C">Same as A</td>
+<td data-ch="D">Same as A</td>
+</tr>
+<tr>
+<th scope="row">Level</th>
+<td data-ch="A">Short, tight ambience with no wash</td>
+<td data-ch="B">A little more space than Scene 1</td>
+<td data-ch="C">Opens the space around the lead</td>
+<td data-ch="D">A full, floating wash</td>
+</tr>
+<tr>
+<th scope="row">Bypass Mode</th>
+<td data-ch="A">Lets the tail ring after a scene change</td>
+<td data-ch="B">Same as A</td>
+<td data-ch="C">Same as A</td>
+<td data-ch="D">Same as A</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="scenes">Scenes</h2>
+<p><strong>On</strong> and <strong>Off</strong> show whether the block is engaged. The letter is the channel. Set the channel even when the block is Off.</p>
+<div class="tw" tabindex="0"><table class="scn">
+<thead>
+<tr>
+<th>Scene</th>
+<th>Drive</th>
+<th>Amp</th>
+<th>Cab</th>
+<th>Chorus</th>
+<th>Rotary</th>
+<th>Delay</th>
+<th>Reverb</th>
+</tr>
+</thead>
+<tbody>
+<tr data-s="1">
+<th scope="row"><strong>1. Chamsin Riff</strong></th>
+<td class="on">On A</td>
+<td class="on">On A</td>
+<td class="on">On A</td>
+<td class="off">Off A</td>
+<td class="off">Off A</td>
+<td class="off">Off C</td>
+<td class="on">On A</td>
+</tr>
+<tr data-s="2">
+<th scope="row"><strong>2. Archangel Thunderbird</strong></th>
+<td class="on">On B</td>
+<td class="on">On B</td>
+<td class="on">On A</td>
+<td class="on">On A</td>
+<td class="on">On A</td>
+<td class="on">On A</td>
+<td class="on">On B</td>
+</tr>
+<tr data-s="3">
+<th scope="row"><strong>3. Deertone Ascension</strong></th>
+<td class="on">On C</td>
+<td class="on">On C</td>
+<td class="on">On B</td>
+<td class="on">On B</td>
+<td class="on">On B</td>
+<td class="on">On B</td>
+<td class="on">On C</td>
+</tr>
+<tr data-s="4">
+<th scope="row"><strong>4. Phallus Dei Dreaming</strong></th>
+<td class="off">Off A</td>
+<td class="on">On D</td>
+<td class="on">On C</td>
+<td class="on">On C</td>
+<td class="on">On C</td>
+<td class="on">On C</td>
+<td class="on">On D</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="scene-notes">Scene notes</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scene</th>
+<th>Role</th>
+<th>Pickup</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr data-s="1">
+<th>1. Chamsin Riff</th>
+<td>Rhythm</td>
+<td>Bridge</td>
+<td>Dry, driving fuzz riffs</td>
+</tr>
+<tr data-s="2">
+<th>2. Archangel Thunderbird</th>
+<td>Rhythm Variation</td>
+<td>Bridge</td>
+<td>The tilt from driving rock toward psych ritual; gain and width both come up</td>
+</tr>
+<tr data-s="3">
+<th>3. Deertone Ascension</th>
+<td>Lead</td>
+<td>Bridge on the Delos, neck on the Kiesel K</td>
+<td>Extended jams and ritual freakouts</td>
+</tr>
+<tr data-s="4">
+<th>4. Phallus Dei Dreaming</th>
+<td>Clean / Ambient</td>
+<td>Neck or middle</td>
+<td>Fragile, edge-of-clean ceremonial passages</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tails:</strong> Scene 4's delay repeats ring into Scene 1, because Delay 1 stays on Channel C there. Every other change moves the delay or reverb to a new channel, which cuts its tail. If you want the big hall to ring over a riff, put Scene 4's reverb in Reverb 2 on row 4.</p>
+<h2 id="dialing-it-in">Dialing it in</h2>
+<ol>
+<li><strong>Set levels first.</strong> Match Scenes 1, 2 and 4 with each amp channel's Level, then set Scene 3 about 1-2 dB higher.</li>
+<li><strong>Fuzz too gated or sputtery:</strong> raise your guitar volume to full, then raise Drive 1 Drive to 7.0.</li>
+<li><strong>Fuzz too woolly or muddy:</strong> lower Amp Bass to 4.0, then lower Drive 1 Drive by 1.0.</li>
+<li><strong>Lead gets lost:</strong> raise the PI Fuzz Tone to 7.0, then raise the Amp Mid to about 6.5.</li>
+<li><strong>Too fizzy:</strong> move the Dynamic 1 mic to Position 4.0, then set the Cab High Cut to about 7000 Hz.</li>
+<li><strong>Swirl makes you seasick:</strong> lower Rotary Hi Depth and Low Depth by 15% before touching Chorus.</li>
+<li><strong>Scene 4 too washed out:</strong> lower Reverb Level to -7 dB, then shorten Time to 3.5 s.</li>
+<li><strong>Scene 4 not big enough:</strong> raise Reverb Level to -1.5 dB, then raise Delay Feedback to 50%.</li>
+<li><strong>Volume jumps or sounds hollow when an effect turns on or off:</strong> check that Mix is 100% and Bypass Mode is Mute In on Delay 1 and Reverb 1.</li>
+</ol>
+<h2 id="what-i-could-and-couldnt-confirm">What I could and couldn't confirm</h2>
+<ul>
+<li><strong>Confirmed:</strong> the amp, drive, cab, chorus, delay and reverb model names, and the cab Position and Distance ranges.</li>
+<li><strong>Drive 1 Level</strong> runs 0-10 on the unit. 5.0 stands for unity and 6.5 for a small lead boost, so set both by ear.</li>
+<li><strong>Rotary Mic Distance:</strong> Fractal's guide gives no unit. Treat 22, 35 and 45 as close, medium and far. The guide also splits Depth into Hi Depth and Low Depth, so set both.</li>
+<li><strong>Not confirmed:</strong> exact on-screen ranges for some Chorus, Rotary, Delay and Reverb controls. If a control reads differently on your unit, follow the Why grid.</li>
+<li><strong>My choice:</strong> Analog Stereo for the Scene 3 chorus, to match the other scenes.</li>
+<li>The band's actual gear is not reliably documented, so every model is a sound-alike choice.</li>
+<li>The Fractal wiki blocks direct page reading, so its details came from search excerpts.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://www.fractalaudio.com/axe-fx-iii-downloads/" rel="noopener" target="_blank">Axe-Fx III Downloads, Firmware Updates</a></li>
+<li><a href="https://forum.fractalaudio.com/threads/axe-fx-iii-firmware-32-02-release.219492/" rel="noopener" target="_blank">Axe-Fx III Firmware 32.02 Release — Fractal Audio Forum</a></li>
+<li><a href="https://forum.fractalaudio.com/threads/fractal-audio-amp-models-brit-jm45-marshall-jtm-45.112030/page-2" rel="noopener" target="_blank">Fractal Audio AMP models: Brit JM45 (Marshall JTM 45) — Fractal Audio Forum</a></li>
+<li><a href="https://forum.fractalaudio.com/threads/fuzz-pedals.194884/" rel="noopener" target="_blank">Fuzz Pedals — Fractal Audio Forum</a></li>
+<li><a href="https://forum.fractalaudio.com/threads/fuzz-capabilities-of-the-iii.155248/" rel="noopener" target="_blank">Fuzz capabilities of the III — Fractal Audio Forum</a></li>
+<li><a href="https://wiki.fractalaudio.com/wiki/index.php?title=Rotary_block" rel="noopener" target="_blank">Rotary block — Fractal Audio Wiki</a></li>
+<li><a href="https://www.fractalaudio.com/downloads/manuals/fas-guides/Fractal-Audio-Blocks-Guide.pdf" rel="noopener" target="_blank">BLOCKS GUIDE (Delay Types reference) — Fractal Audio</a></li>
+<li><a href="https://strat-talk.com/threads/any-fans-of-amon-duul-ii.605144/" rel="noopener" target="_blank">Any fans of Amon Düül II? — Strat-Talk Forum</a></li>
+<li><a href="https://www.seymourduncan.com/single-product/cool-rails-strat" rel="noopener" target="_blank">Seymour Duncan Hot Rails / Cool Rails / Vintage Rails for Strat — specs</a> — DC resistance for each rail pickup</li>
+<li><a href="https://wiki.fractalaudio.com/wiki/index.php?title=Amp_models" rel="noopener" target="_blank">Fractal Audio Wiki: Amp models</a></li>
+<li><a href="https://wiki.fractalaudio.com/wiki/index.php?title=Presets" rel="noopener" target="_blank">Fractal Audio Wiki: Presets (series and parallel routing)</a></li>
+<li><a href="https://forum.fractalaudio.com/threads/axe-fx-iii-firmware-34-00-public-beta.223991/" rel="noopener" target="_blank">Fractal forum: Firmware 34.00 public beta</a></li>
+<li><a href="https://wiki.fractalaudio.com/wiki/index.php?title=Drive_block" rel="noopener" target="_blank">Fractal Audio Wiki: Drive block</a></li>
+<li><a href="https://forum.fractalaudio.com/threads/list-of-dynacabs.198600/" rel="noopener" target="_blank">Fractal forum: List of DynaCabs</a></li>
+</ul></main>
+<script type="text/plain" id="source">IyBZZXRpIGluIHRoZSBHYXJkZW4gKEFtb24gRMO8w7xsIElJLXN0eWxlIHBzeWNoL3NwYWNlIHByb2csIFN0YW5kYXJkIDYpCgojIyBBdCBhIGdsYW5jZQoKfCAgfCAgfAp8LS0tfC0tLXwKfCBTb3VuZCB8IEZ1enotZm9yd2FyZCBCcml0aXNoIGFtcCByb2NrIHRoYXQgZHJpZnRzIGludG8gY2hvcnVzZWQsIHN3aXJsaW5nIHBzeWNoIHBhc3NhZ2VzIHwKfCBHdWl0YXIgfCBLaWVzZWwgRGVsb3MgfAp8IFR1bmluZyB8IFN0YW5kYXJkIDY6IEUgQSBEIEcgQiBFIHwKfCBTdHJpbmdzIHwgMDktNDIgfAp8IEZpcm13YXJlIHwgMzMuMDIgd2l0aCBEeW5hQ2FiIHBhY2sgMS4xMCB8CnwgU2NlbmVzIHwgNDogUmh5dGhtLCBSaHl0aG0gVmFyaWF0aW9uLCBMZWFkLCBDbGVhbiAvIEFtYmllbnQgfAp8IEJsb2NrcyB8IERyaXZlLCBBbXAsIENhYiwgQ2hvcnVzLCBSb3RhcnksIERlbGF5LCBSZXZlcmIgfAoKQnVpbHQgYWdhaW5zdCAqKkF4ZS1GeCBJSUkgZmlybXdhcmUgMzMuMDIqKiwgdGhlIGN1cnJlbnQgcHVibGljIHJlbGVhc2UuIEZpcm13YXJlIDM0LjAwIGlzIGluIHB1YmxpYyBiZXRhIGFuZCBjaGFuZ2VzIHRoZSBBbXAgYmxvY2sncyBtb2RlbGluZywgc28gcmUtY2hlY2sgR2FpbiBhbmQgTWFzdGVyIFZvbHVtZSBieSBlYXIgaWYgeW91IG1vdmUgdG8gaXQuIEZpcm13YXJlIDMzLjAwIHJlbWFzdGVyZWQgbW9zdCBkcml2ZSBtb2RlbHMsIHNvIHNlbGVjdCBlYWNoIGZ1enogZnJlc2ggYW5kIHJlc2V0IHRoZSBjaGFubmVsIGJlZm9yZSBlbnRlcmluZyB0aGVzZSB2YWx1ZXMuCgpUaGVzZSBhcmUgc3RhcnRpbmcgcG9pbnRzLiBUaGV5IGhhdmUgbm90IGJlZW4gYXVkaXRpb25lZCBvbiB5b3VyIHVuaXQsIHNvIHRydXN0IHlvdXIgZWFycyBvdmVyIHRoZSBudW1iZXJzLgoKIyMgR3VpdGFyCgoqKktpZXNlbCBEZWxvcyoqIChXaGl0ZSB3aXRoIEJsdWUgUGlja2d1YXJkKTogYWxkZXIgYm9keSwgcm9zZXdvb2QgYm9hcmQsIDI1LjUiIHNjYWxlLCB0cmVtb2xvLCBISEggU2V5bW91ciBEdW5jYW4gcmFpbHMgKEhvdCBSYWlscyBicmlkZ2UsIFZpbnRhZ2UgUmFpbHMgbWlkZGxlLCBDb29sIFJhaWxzIG5lY2spLCBzdHJ1bmcgMDktNDIgaW4gRSBBIEQgRyBCIEUuCgotIFRoaXMgZ2VucmUgbmVlZHMgb25lIGd1aXRhciB3aXRoIGEgc3BsaXQgcGVyc29uYWxpdHk6IGZ1enplZC1vdXQgcmlmZmluZyBvbiB0aGUgYnJpZGdlLCB0aGVuIGdsYXNzeSwgc3dpcmxpbmcgY2xlYW5zIG9uIHRoZSBuZWNrIGFuZCBtaWRkbGUsIG9mdGVuIGluIHRoZSBzYW1lIHNvbmcuIEFuIGFsZGVyIFN0cmF0IGJvZHksIDI1LjUiIHNjYWxlLCBhIHRyZW0gYW5kIHRocmVlIHNpbmdsZS1jb2lsLXNpemVkIHBpY2t1cHMgY292ZXIgYm90aC4KLSBUaGUgaG90IEhvdCBSYWlscyBicmlkZ2UgcHVuY2hlcyB0aGUgQmVuZGVyIEZ1enogaW4gU2NlbmVzIDEgYW5kIDIgd2l0aG91dCBjb2xsYXBzaW5nLgotIFRoZSBWaW50YWdlIFJhaWxzIG1pZGRsZSBhbmQgQ29vbCBSYWlscyBuZWNrIGNhcnJ5IHRoZSBjaG9ydXMgYW5kIHJvdGFyeSB0ZXh0dXJlcyBpbiBTY2VuZSA0LiBUaGV5IGFyZSBodW0tY2FuY2VsbGluZywgd2hpY2ggbWF0dGVycyB0aGVyZTogYSB0cnVlIHNpbmdsZSBjb2lsIHdvdWxkIGh1bSBhdWRpYmx5IHRocm91Z2ggdGhhdCBtdWNoIGNob3J1cywgcm90YXJ5LCBkZWxheSBhbmQgcmV2ZXJiLgoKIyMjIEFsdGVybmF0ZXMKCnwgR3VpdGFyIHwgU3BlY3MgfCBQaWNrIGl0IGZvciB8CnwtLS18LS0tfC0tLXwKfCAqKktpZXNlbCBBMiAiT3JhbmdlIC8gUmVkIEJ1cnN0IEZsYW1lIioqIHwgTWFob2dhbnkgYm9keSwgZmxhbWVkIG1hcGxlIHRvcCwgcGFsZSBtb29uIGVib255IGJvYXJkLCAyNS41IiwgMTIiLTE2IiByYWRpdXMsIEhTUzogQmVyeWxsaXVtIGJyaWRnZSBhbmQgdHdvIEtpZXNlbCBNYXJrJ3MgU2luZ2xlIENvaWxzLCBmaXhlZCBicmlkZ2UsIDEwLTQ2LCBFIEEgRCBHIEIgRSB8IFNjZW5lIDQgd2l0aCB0cnVlIHNpbmdsZS1jb2lsIGdsYXNzIGluc3RlYWQgb2YgcmFpbHMuIFRoZSBtYWhvZ2FueSBhZGRzIHdhcm10aC4gTm8gdHJlbSB8CnwgKipLaWVzZWwgSyoqIHwgQ2hhbWJlcmVkIG1haG9nYW55IGJvZHksIHNwYWx0ZWQgbWFwbGUgdG9wLCAyNS41IiwgVGhvcml1bSBicmlkZ2UgLyBFbXB5cmVhbiBuZWNrLCBmaXhlZCBicmlkZ2UsIDA5LTQ2LCBFIEEgRCBHIEIgRSB8IFNjZW5lIDMuIE1haG9nYW55IGFuZCBjaGFtYmVyaW5nIHR1cm4gdGhlIFBJIEZ1enogZnJvbSBhIHRoaW4gYnV6eiBpbnRvIGEgdGhpY2ssIHN1c3RhaW5lZCBzY3JlYW0sIHdpdGggYSByZXNvbmFudCBibG9vbSB1bmRlciBsb25nIG5vdGVzIHRoYXQgYSBzb2xpZCBib2R5IGRvZXNuJ3QgZ2l2ZSB8CgojIyMgU2V0dGluZ3MgYnkgZ3VpdGFyIGFuZCBwaWNrdXAKCkZ1enogY2lyY3VpdHMgcmVhY3QgdG8gaW5wdXQgbGV2ZWwgbW9yZSB0aGFuIGFueSBvdGhlciBkcml2ZSB0eXBlLCBzbyB0aGUgcGlja3VwIHBvc2l0aW9uIG1hdHRlcnMgYXMgbXVjaCBhcyB0aGUgZ3VpdGFyLgoKMS4gKipEZWxvcyBicmlkZ2UgKDE2LjYga86pKSwgU2NlbmVzIDEgYW5kIDI6KiogbGVhdmUgRHJpdmUgMSBhcyB3cml0dGVuLgoyLiAqKkRlbG9zIG1pZGRsZSAoMi41IGvOqSkgb3IgbmVjayAoOS44IGvOqSk6KiogdGhlIEJlbmRlciBGdXp6IHNlZXMgZmFyIGxlc3Mgc2lnbmFsIGFuZCBnb2VzIHNvZnQgYW5kIGdhdGVkLiBSYWlzZSBEcml2ZSAxIERyaXZlIHRvd2FyZCA3LjAgdG8gc2F0dXJhdGUgaXQsIG9yIGxlYXZlIGl0IGFuZCB1c2UgdGhlIGdhdGVkIGNoYXJhY3RlciBvbiBwdXJwb3NlLgozLiAqKkRlbG9zIG5lY2ssIFNjZW5lIDQ6KiogdGhlIENvb2wgUmFpbHMgaXMgYSB0b3VjaCBkYXJrZXIgdGhhbiBhIHRydWUgc2luZ2xlIGNvaWwuIFJhaXNlIEFtcCBDaGFubmVsIEQgVHJlYmxlIGZyb20gNS41IHRvIGFib3V0IDYuMC4gT24gdGhlIEEyLCBsZWF2ZSBpdCBhdCA1LjU7IGl0cyBzaW5nbGUgY29pbHMgYXJlIGFscmVhZHkgYnJpZ2h0Lgo0LiAqKktpZXNlbCBLLCBTY2VuZSAzOioqIHVzZSB0aGUgbmVjayBwaWNrdXAgYW5kIGxvd2VyIHRoZSBQSSBGdXp6IERyaXZlIGZyb20gNi41IHRvIDUuNS4gQSBCaWcgTXVmZi1zdHlsZSBjaXJjdWl0IGZlZCBieSBhIGhvdCBicmlkZ2UgaHVtYnVja2VyIHR1cm5zIHRvIG11ZDsgYSB3YXJtIG5lY2sgcGlja3VwIGF0IG1vZGVyYXRlIGRyaXZlIGdpdmVzIHRoZSBzdXN0YWluZWQgc2NyZWFtLgo1LiAqKkFueSBndWl0YXI6KiogdGhlIHZvbHVtZSBrbm9iIGlzIHlvdXIgbW9zdCB1c2VmdWwgY29udHJvbC4gU2V0IHRoZSBmdXp6IHdoZXJlIGl0IHNvdW5kcyByaWdodCB3aWRlIG9wZW4sIHRoZW4gcm9sbCBiYWNrIHRvIGFib3V0IDcgZm9yIHBhc3NhZ2VzIHRoYXQgbmVlZCB0byBicmVhdGhlLgoKIyMgV2hlcmUgdGhlIHRvbmUgY29tZXMgZnJvbQoKfCBSZWZlcmVuY2UgfCBXaGF0IHRoZXkgdXNlZCB8IFdoYXQgdGhpcyBwcmVzZXQgdXNlcyB8CnwtLS18LS0tfC0tLXwKfCBDb3JlIGd1aXRhciBzb3VuZCBvZiAqUGhhbGx1cyBEZWkqLCAqWWV0aSogYW5kICpUYW56IGRlciBMZW1taW5nZSogfCBSYXcsIGZ1enotZm9yd2FyZCBCcml0aXNoLWFtcCByb2NrLiBFeGFjdCBhbXBzIGFuZCBwZWRhbHMgYXJlIG5vdCByZWxpYWJseSBkb2N1bWVudGVkIHwgUExFWEkgMTAwVyBISUdIIHRocm91Z2hvdXQ6IG9wZW4sIGhhcmQtcHVzaGluZyBhbmQgc2xpZ2h0bHkgd2lsZCB8CnwgUmh5dGhtIGZ1enogfCBOb3QgZG9jdW1lbnRlZCB8IEJlbmRlciBGdXp6OiBncml0dHksIHNjb29wZWQtbWlkIGFuZCBwZXJpb2QtY29ycmVjdCB3aXRoIGEgUGxleGktc3R5bGUgc3RhY2sgfAp8IExlYWQgZnV6eiB8IE5vdCBkb2N1bWVudGVkIHwgUEkgRnV6ejogdGhpY2tlciwgQmlnIE11ZmYtc3R5bGUgc3VzdGFpbiB8CnwgUml0dWFsLCBmbG9hdGluZyBwYXNzYWdlcyB8IE5vdCBkb2N1bWVudGVkIHwgQ2hvcnVzIGFuZCBSb3Rhcnkgc3RhY2tlZCBmb3IgYSBzbGlnaHRseSB1bnN0YWJsZSBzd2lybCB8CgpHdWl0YXJpc3RzIENocmlzIEthcnJlciBhbmQgSm9obiBXZWluemllcmwgbGVmdCBsaXR0bGUgdmVyaWZpYWJsZSBnZWFyIGluZm9ybWF0aW9uLCBzbyB0aGUgbW9kZWxzIGhlcmUgYXJlIGNob3NlbiB0byBtYXRjaCB0aGUgc291bmQgb24gdGhlIHJlY29yZHMsIG5vdCBhIGRvY3VtZW50ZWQgcmlnLiBDb21wYXJlZCB3aXRoIHRoZSBIYXdrd2luZCBwcmVzZXQncyBsZWFuZXIgYW1wIGFuZCBtb3RvcmlrIGxvY2stZ3Jvb3ZlLCB0aGlzIG9uZSBpcyBsb29zZXIgYW5kIG1vcmUgcmVzdGxlc3MsIHN3aW5naW5nIGJldHdlZW4gZHJpdmluZyBmdXp6IHJpZmZzIGFuZCBmcmVha2llciBicmVha2Rvd25zLgoKIyMgU2lnbmFsIGNoYWluCgp8IFJvdyB8IDEgfCAyIHwgMyB8IDQgfCA1IHwgNiB8IDcgfCA4IHwgOSB8IDEwIHwgMTEgfCAxMiB8IDEzIHwgMTQgfAp8LS0tfC0tLXwtLS18LS0tfC0tLXwtLS18LS0tfC0tLXwtLS18LS0tfC0tLXwtLS18LS0tfC0tLXwtLS18CnwgMiB8IEluIDEgfCBMb29wZXIgfCAgfCBEcml2ZSAxIHwgIHwgQW1wIDEgfCAgfCBDYWIgMSB8ICB8IENob3J1cyAxIHwgUm90YXJ5IDEgfCAgfCAgfCBTZW5kIHwKfCA0IHwgIHwgIHwgRGVsYXkgMSB8ICB8IFJldmVyYiAxIHwgIHwgIHwgIHwgIHwgIHwgIHwgIHwgIHwgIHwKfCA1IHwgUmV0dXJuIHwgIHwgIHwgIHwgIHwgIHwgIHwgIHwgIHwgIHwgIHwgIHwgIHwgT3V0IDEgfAoKVGhpcyBwcmVzZXQgdXNlcyB5b3VyIHN0YXJ0aW5nIHRlbXBsYXRlLCBhbmQgdGhlIG1hcCBhdCB0aGUgdG9wIG9mIHRoZSBwYWdlIHNob3dzIHdoZXJlIGV2ZXJ5IGJsb2NrIGdvZXMuIFRoZSBkcnkgZ3VpdGFyIHJ1bnMgYWxvbmcgcm93IDIgdG8gdGhlIFNlbmQsIGNvbWVzIGJhY2sgYXQgdGhlIFJldHVybiBvbiByb3cgNSwgYW5kIGNhcnJpZXMgb24gdG8gT3V0IDEuIERlbGF5IDEgYW5kIFJldmVyYiAxIHNpdCBvbiByb3cgNCwgZWFjaCBpbiBwYXJhbGxlbCB3aXRoIHRoYXQgcm93IDUgbGluZS4KCioqQ2FibGVzKioKCjEuICoqUm93IDI6KiogcnVuIGEgc3RyYWlnaHQgbGluZSBmcm9tIEluIDEgKGNvbHVtbiAxKSB0byBTZW5kIChjb2x1bW4gMTQpLiBQbGFjZSBEcml2ZSAxIGluIGNvbHVtbiA0LCBBbXAgMSBpbiA2LCBDYWIgMSBpbiA4LCBDaG9ydXMgMSBpbiAxMCBhbmQgUm90YXJ5IDEgaW4gMTEuCjIuICoqUm93IDU6KiogcnVuIGEgc3RyYWlnaHQgbGluZSBmcm9tIFJldHVybiAoY29sdW1uIDEpIHRvIE91dCAxIChjb2x1bW4gMTQpLgozLiAqKkRlbGF5IDEgKHJvdyA0LCBjb2x1bW4gMyk6KiogY2FibGUgaW4gZnJvbSB0aGUgcm93IDUgc2h1bnQgaW4gY29sdW1uIDIsIGFuZCBvdXQgdG8gdGhlIHJvdyA1IHNodW50IGluIGNvbHVtbiA0Lgo0LiAqKlJldmVyYiAxIChyb3cgNCwgY29sdW1uIDUpOioqIGNhYmxlIGluIGZyb20gdGhlIHJvdyA1IHNodW50IGluIGNvbHVtbiA0LCBhbmQgb3V0IHRvIHRoZSByb3cgNSBzaHVudCBpbiBjb2x1bW4gNi4KCioqV2h5IHBhcmFsbGVsOioqIHRoZSBkcnkgZ3VpdGFyIHN0YXlzIGF0IHRoZSBzYW1lIGxldmVsIGhvd2V2ZXIgd2V0IGEgc2NlbmUgZ2V0cywgYW5kIGVhY2ggZWZmZWN0IHJlam9pbnMgcm93IDUgYmVmb3JlIHRoZSBuZXh0IG9uZSBicmFuY2hlcyBvZmYsIHNvIGVhY2ggc3RpbGwgZmVlZHMgdGhlIG5leHQuCgoqKlJ1bGVzIGZvciBldmVyeSByb3cgNCBibG9jazoqKgoKLSAqKk1peCAxMDAlKiosIHNvIG5vIGRyeSBzaWduYWwgcGFzc2VzIHRocm91Z2ggdGhlIGJsb2NrIGFuZCBkb3VibGVzIHRoZSByb3cgNSBsaW5lLgotICoqTGV2ZWwqKiBzZXRzIGhvdyBtdWNoIG9mIHRoZSBlZmZlY3QgeW91IGhlYXIuCi0gKipCeXBhc3MgTW9kZTogTXV0ZSBJbioqLCBzbyB0dXJuaW5nIGEgYmxvY2sgb2ZmIGxldHMgaXRzIHRhaWwgcmluZyBvdXQuIE5ldmVyIHVzZSBUaHJ1IGhlcmUsIGJlY2F1c2UgYSBieXBhc3NlZCBibG9jayB3b3VsZCBhZGQgYSBzZWNvbmQgY29weSBvZiB0aGUgZHJ5IGd1aXRhci4KCioqQWx0ZXJuYXRpdmU6KiogdHVybiBvbiBLaWxsIERyeSBpbiBlYWNoIHJvdyA0IGJsb2NrIHRoYXQgaGFzIGl0LCBsZWF2ZSBMZXZlbCBhdCAwIGRCIGFuZCBzZXQgdGhlIGFtb3VudCB3aXRoIE1peC4gUGljayBvbmUgbWV0aG9kIGFuZCB1c2UgaXQgdGhyb3VnaG91dC4KCkNob3J1cyBhbmQgUm90YXJ5IHN0YXkgaW4gc2VyaWVzIG9uIHJvdyAyLCBiZWNhdXNlIHRoZSBzd2lybCBoYXMgdG8gbW92ZSB0aGUgd2hvbGUgZ3VpdGFyIHNvdW5kLgoKIyMgQnVpbGQgb3JkZXIKCjEuIFN0YXJ0IGZyb20geW91ciB0ZW1wbGF0ZSwgdGhlbiBwbGFjZSBhbmQgY2FibGUgdGhlIGJsb2NrcyBhcyBzaG93biBpbiB0aGUgbWFwLgoyLiBGb3IgZWFjaCBibG9jaywgcGljayB0aGUgVHlwZSBvbiBlYWNoIGNoYW5uZWwgZmlyc3QsIHJlc2V0IHRoZSBjaGFubmVsLCB0aGVuIGVudGVyIHRoZSB2YWx1ZXMgZnJvbSBpdHMgZ3JpZC4KMy4gU2V0IGVhY2ggc2NlbmUncyBvbi9vZmYgc3RhdGVzIGFuZCBjaGFubmVscyBmcm9tIHRoZSBTY2VuZXMgc2VjdGlvbi4KNC4gTWF0Y2ggbGV2ZWxzLCB0aGVuIHdvcmsgdGhyb3VnaCBEaWFsaW5nIGl0IGluLgoKIyMgQmxvY2tzCgpDaGFubmVscyBydW4gYWNyb3NzIHRoZSB0b3AgYW5kIHNldHRpbmdzIGRvd24gdGhlIHNpZGUuICoqRGVmYXVsdCoqIG1lYW5zIGxlYXZlIHRoZSBjb250cm9sIHdoZXJlIHRoZSBtb2RlbCBsb2FkcyBpdC4gQ2hhbm5lbHMgbm90IHNob3duIGFyZSB1bnVzZWQgYW5kIGZyZWUgZm9yIHlvdXIgb3duIHZhcmlhdGlvbnMuIEEgZGFzaCBtZWFucyB0aGVyZSBpcyBub3RoaW5nIHRvIHNldCBvciBleHBsYWluLgoKIyMjIERyaXZlIDEKCioqU2V0dGluZ3MqKgoKfCBDaGFubmVsIHwgQSB8IEIgfCBDIHwKfC0tLXwtLS18LS0tfC0tLXwKfCAqKlVzZWQgaW4gc2NlbmVzKiogfCAxIHwgMiB8IDMgfAp8ICoqVHlwZSoqIHwgQmVuZGVyIEZ1enogfCBCZW5kZXIgRnV6eiB8IFBJIEZ1enogfAp8IERyaXZlIHwgNS41IHwgNi41IHwgNi41IHwKfCBUb25lIHwgRGVmYXVsdCB8IERlZmF1bHQgfCA2LjAgfAp8IExldmVsIHwgNS4wIHwgNS4wIHwgNi41IHwKCioqV2h5KioKCnwgQ2hhbm5lbCB8IEEgfCBCIHwgQyB8CnwtLS18LS0tfC0tLXwtLS18CnwgRHJpdmUgfCBHcml0dHksIG1vcmUgc2Nvb3BlZCB0aGFuIGEgRnV6eiBGYWNlIHwgTW9yZSBwdXNoIHRoYW4gU2NlbmUgMSB8IFRoaWNrLCBzdXN0YWluZWQgQmlnIE11ZmYtc3R5bGUgZnV6eiB8CnwgVG9uZSB8IC0gfCAtIHwgS2VlcHMgZW5vdWdoIHRvcCBlbmQgdG8gYXZvaWQgdGhlIGNsYXNzaWMgTXVmZiBzY29vcC1vdXQgdW5kZXIgYSBQbGV4aSB8CnwgTGV2ZWwgfCBBYm91dCB1bml0eTsgbGV0cyB0aGUgYW1wIGNhcnJ5IHRoZSByZXN0IG9mIHRoZSBnYWluIHwgU2FtZSBhcyBBIHwgTGVhZCBib29zdCB8CgpPZmYgaW4gU2NlbmUgNCwgd2hlcmUgdGhlIGFtcCBzdGF5cyBjbG9zZSB0byBjbGVhbi4KCiMjIyBBbXAgMQoKKipTZXR0aW5ncyoqCgp8IENoYW5uZWwgfCBBIHwgQiB8IEMgfCBEIHwKfC0tLXwtLS18LS0tfC0tLXwtLS18CnwgKipVc2VkIGluIHNjZW5lcyoqIHwgMSB8IDIgfCAzIHwgNCB8CnwgKipUeXBlKiogfCBQTEVYSSAxMDBXIEhJR0ggfCBQTEVYSSAxMDBXIEhJR0ggfCBQTEVYSSAxMDBXIEhJR0ggfCBQTEVYSSAxMDBXIEhJR0ggfAp8ICoqUm9sZSoqIHwgUmh5dGhtIHwgUmh5dGhtIHZhcmlhdGlvbiB8IExlYWQgfCBDbGVhbiAvIGFtYmllbnQgfAp8ICoqQmFzZWQgb24qKiB8IDE5NjkgTWFyc2hhbGwgMTAwVyBQbGV4aSB8IDE5NjkgTWFyc2hhbGwgMTAwVyBQbGV4aSB8IDE5NjkgTWFyc2hhbGwgMTAwVyBQbGV4aSB8IDE5NjkgTWFyc2hhbGwgMTAwVyBQbGV4aSB8CnwgR2FpbiB8IDUuMCB8IDYuMCB8IDcuNSB8IDIuNSB8CnwgQmFzcyB8IDUuMCB8IDUuNSB8IDUuMCB8IDUuNSB8CnwgVHJlYmxlIHwgNi4wIHwgNi4wIHwgNi41IHwgNS41IHwKfCBNYXN0ZXIgVm9sdW1lIHwgNi41IHwgNy4wIHwgNy41IHwgNS41IHwKfCBMZXZlbCB8IFJlZmVyZW5jZSB8IE1hdGNoIEEgYnkgZWFyIHwgMS0yIGRCIGFib3ZlIEEgfCBNYXRjaCBBIGJ5IGVhciwgb3Igc2xpZ2h0bHkgdW5kZXIgfAoKKipXaHkqKgoKfCBDaGFubmVsIHwgQSB8IEIgfCBDIHwgRCB8CnwtLS18LS0tfC0tLXwtLS18LS0tfAp8IEdhaW4gfCBPcGVuIFBsZXhpIGJyZWFrdXAsIGRyaXZpbmcgYnV0IGNvbnRyb2xsZWQgfCBGdWxsZXIgcHVzaCB0aGFuIFNjZW5lIDEgfCBNYXhpbXVtIHN1c3RhaW4gZm9yIGV4dGVuZGVkIGxlYWQgbGluZXMgfCBKdXN0IHBhc3QgY2xlYW4sIHdpdGggYSB3aGlzcGVyIG9mIHZhbHZlIGdyaXQgfAp8IEJhc3MgfCBLZXB0IHRpZ2h0IGZvciByaWZmIGNsYXJpdHkgfCBTbGlnaHRseSBmdWxsZXIgbG93IGVuZCB8IFRpZ2h0ZW5lZCBzbyB0aGUgUEkgRnV6eidzIGxvdyBtaWRzIGRvbid0IGdldCBtdWRkeSB8IEZ1bGxlciwgbW9yZSBzcGFjaW91cyBiYXNlIHRvbmUgfAp8IFRyZWJsZSB8IFBpY2sgYXR0YWNrIGN1dHMgdGhyb3VnaCB0aGUgZnV6eiB8IEtlZXBzIGNsYXJpdHkgdW5kZXIgdGhlIGFkZGVkIGNob3J1cyB8IEN1dHMgdGhyb3VnaCB0aGUgZGVuc2VyIGZ1enogfCBTb2Z0ZXIgdGhhbiB0aGUgZHJpdmVuIHNjZW5lcyB8CnwgTWFzdGVyIFZvbHVtZSB8IFJlZmVyZW5jZSBzZXR0aW5nIHwgTG91ZGVyLCBoYXJkZXItcHVzaGVkIHNlY3Rpb24gfCBTaXRzIG9uIHRvcCBvZiB0aGUgbWl4IHwgUXVpZXRlciwgc28gdGhlIHNjZW5lIGJyZWF0aGVzIHwKfCBMZXZlbCB8IE1hdGNoIHNjZW5lcyBoZXJlOyBNYXN0ZXIgVm9sdW1lIGFsc28gY2hhbmdlcyB0aGUgdG9uZSB8IFNhbWUgYXMgQSB8IExlYWQgbGlmdCB8IFRoaXMgc2NlbmUgY2FuIHNpdCBhIGxpdHRsZSBsb3dlciB8CgpUaGUgcmVhbCBhbXAgaGFzIG5vIG1hc3RlciB2b2x1bWUsIGFuZCBzdWNoIG1vZGVscyBsb2FkIHdpdGggTWFzdGVyIFZvbHVtZSBhdCAxMC4gU2V0dGluZyBpdCBsb3dlciBoZXJlIGlzIGRlbGliZXJhdGU6IGl0IGVhc2VzIHRoZSBwb3dlci1hbXAgYnJlYWt1cCBzbyB0aGUgZnV6eiBzdGF5cyBjbGVhci4KCiMjIyBDYWIgMQoKRHluYUNhYiBtb2RlLiBQb3NpdGlvbiBydW5zIDAgKGNhcCwgYnJpZ2h0ZXN0KSB0byAxMCAoY29uZSBlZGdlLCBkYXJrZXN0KS4gRGlzdGFuY2UgaXMgaW4gY20sIDAtMjQuCgoqKlNldHRpbmdzKioKCnwgQ2hhbm5lbCB8IEEgfCBCIHwgQyB8CnwtLS18LS0tfC0tLXwtLS18CnwgKipVc2VkIGluIHNjZW5lcyoqIHwgMSwgMiB8IDMgfCA0IHwKfCAqKlNsb3QgMTogQ2FiKiogfCA0eDEyIDE5NjBUViB8IDR4MTIgMTk2MFRWIHwgNHgxMiAxOTYwVFYgfAp8IFNsb3QgMTogTWljIHwgRHluYW1pYyAxIHwgRHluYW1pYyAxIHwgQ29uZGVuc2VyIHwKfCBTbG90IDE6IFBvc2l0aW9uIHwgMy4wIHwgMy41IHwgNi41IHwKfCBTbG90IDE6IERpc3RhbmNlIHwgMS4yIGNtIHwgMi4yIGNtIHwgMTMuMCBjbSB8CnwgU2xvdCAxOiBMZXZlbCB8IDAgZEIgfCAwIGRCIHwgMCBkQiB8CnwgKipTbG90IDI6IENhYioqIHwgNHgxMiAxOTYwVFYgfCA0eDEyIDE5NjBUViB8IE9mZiB8CnwgU2xvdCAyOiBNaWMgfCBSaWJib24gfCBSaWJib24gfCAtIHwKfCBTbG90IDI6IFBvc2l0aW9uIHwgNS4wIHwgNS4wIHwgLSB8CnwgU2xvdCAyOiBEaXN0YW5jZSB8IDUuMCBjbSB8IDguNSBjbSB8IC0gfAp8IFNsb3QgMjogTGV2ZWwgfCAtNSBkQiB8IC01IGRCIHwgLSB8CnwgQXV0byBBbGlnbiB8IFJ1biB8IFJ1biB8IE5vdCBuZWVkZWQgfAoKKipXaHkqKgoKfCBDaGFubmVsIHwgQSB8IEIgfCBDIHwKfC0tLXwtLS18LS0tfC0tLXwKfCAqKlNsb3QgMTogQ2FiKiogfCBNYXJzaGFsbC1zdHlsZSA0eDEyLCBhIHN0YW5kLWluIGZvciBhIFBsZXhpLWVyYSByaWcgfCBTYW1lIGFzIEEgfCBTYW1lIGFzIEEgfAp8IFNsb3QgMTogTWljIHwgVGlnaHQgYW5kIGZvcndhcmQgZm9yIGRyaXZpbmcgcmlmZnMgfCBTYW1lIGFzIEEgfCBPcGVuLCBhaXJ5IHRvcCBlbmQgfAp8IFNsb3QgMTogUG9zaXRpb24gfCBKdXN0IG9mZiB0aGUgY2FwIGtlZXBzIHRoZSBiaXRlIHwgU2xpZ2h0bHkgZGFya2VyIHVuZGVyIHRoZSB0aGlja2VyIGZ1enogfCBEYXJrZXIgYW5kIHNvZnRlciB8CnwgU2xvdCAxOiBEaXN0YW5jZSB8IENsb3NlIGFuZCBkaXJlY3QgfCBCYWNrZWQgb2ZmLCBzbyBpdCBpcyBzbW9vdGhlciB1bmRlciBsb25nIHN1c3RhaW4gfCBTaXRzIGJhY2sgc28gY2hvcnVzLCByb3RhcnkgYW5kIHJldmVyYiBjYXJyeSB0aGUgc2NlbmUgfAp8ICoqU2xvdCAyOiBDYWIqKiB8IFNhbWUgY2FiIGFzIHNsb3QgMSB3aXRoIGEgc2Vjb25kIG1pYyB8IFNhbWUgYXMgQSB8IC0gfAp8IFNsb3QgMjogTWljIHwgQWRkcyBib2R5IHwgU2FtZSBhcyBBIHwgLSB8CnwgU2xvdCAyOiBQb3NpdGlvbiB8IERhcmtlciBzcG90IHRoYW4gc2xvdCAxIHwgU2FtZSBhcyBBIHwgLSB8CnwgU2xvdCAyOiBEaXN0YW5jZSB8IEZhcnRoZXIgdGhhbiBzbG90IDEsIHNvIGl0IGFkZHMgYm9keSwgbm90IGF0dGFjayB8IEJhY2tlZCBvZmYgdG8gbWF0Y2ggc2xvdCAxIHwgLSB8CnwgU2xvdCAyOiBMZXZlbCB8IEtlZXBzIHNsb3QgMSdzIGF0dGFjayBpbiBjaGFyZ2UgfCBTYW1lIGFzIEEgfCAtIHwKfCBBdXRvIEFsaWduIHwgVHdvIG1pY3MgYXJlIGJsZW5kZWQgfCBTYW1lIGFzIEEgfCBPbmx5IG9uZSBtaWMgaW4gdXNlIHwKCkZyYWN0YWwgZG9lc24ndCBwdWJsaXNoIHdoaWNoIHNwZWFrZXJzIGFyZSBpbiBlYWNoIER5bmFDYWIsIHNvIGF1ZGl0aW9uIHRoaXMgb25lIGJ5IGVhci4gT24gdGhlIGZpcm13YXJlIDM0LjAwIGJldGEgd2l0aCBEeW5hLUNhYnMgMS4xMSwgNHgxMiBCYXNrZXR3ZWF2ZSBUMTUxMSAoUHJlLVJvbGEpIGlzIHdvcnRoIHRyeWluZyBpbnN0ZWFkLgoKIyMjIENob3J1cyAxCgoqKlNldHRpbmdzKioKCnwgQ2hhbm5lbCB8IEEgfCBCIHwgQyB8CnwtLS18LS0tfC0tLXwtLS18CnwgKipVc2VkIGluIHNjZW5lcyoqIHwgMiB8IDMgfCA0IHwKfCAqKlR5cGUqKiB8IEFuYWxvZyBTdGVyZW8gfCBBbmFsb2cgU3RlcmVvIHwgQW5hbG9nIFN0ZXJlbyB8CnwgUmF0ZSB8IDAuNSBIeiB8IDAuNyBIeiB8IDAuNCBIeiB8CnwgRGVwdGggfCAzMCUgfCA0MCUgfCA1NSUgfAp8IE1peCB8IDIwJSB8IDI1JSB8IDQwJSB8CgoqKldoeSoqCgp8IENoYW5uZWwgfCBBIHwgQiB8IEMgfAp8LS0tfC0tLXwtLS18LS0tfAp8IFJhdGUgfCBTbG93IG1vdmVtZW50IHwgRmFzdGVyIGFuZCBtb3JlIGRpc29yaWVudGluZyB8IFNsb3dlc3QgYW5kIG1vc3QgbHVzaCB8CnwgRGVwdGggfCBTdWJ0bGUgd2lkdGggfCBXaWRlciB1bmRlciB0aGUgbGVhZCB8IERlZXAgZW5vdWdoIHRvIGJlIGEgbWFpbiB0ZXh0dXJlIHwKfCBNaXggfCBEb2Vzbid0IGJsdXIgdGhlIHJpZmYgfCBNb3JlIG9idmlvdXMgdGhhbiBTY2VuZSAyIHwgQSBwcmltYXJ5IHRleHR1cmUgbm93LCBub3QgYW4gYWNjZW50IHwKCk9mZiBpbiBTY2VuZSAxLCB3aGljaCBzdGF5cyBkcnkgYW5kIGRyaXZpbmcuCgojIyMgUm90YXJ5IDEKCioqU2V0dGluZ3MqKgoKfCBDaGFubmVsIHwgQSB8IEIgfCBDIHwKfC0tLXwtLS18LS0tfC0tLXwKfCAqKlVzZWQgaW4gc2NlbmVzKiogfCAyIHwgMyB8IDQgfAp8IFJhdGUgfCAxLjAgSHogfCA0LjAgSHogfCAxLjMgSHogfAp8IEhpIERlcHRoIGFuZCBMb3cgRGVwdGggfCAzNSUgfCA2NSUgfCA2MCUgfAp8IE1pYyBEaXN0YW5jZSB8IDM1IHwgMjIgfCA0NSB8CgoqKldoeSoqCgp8IENoYW5uZWwgfCBBIHwgQiB8IEMgfAp8LS0tfC0tLXwtLS18LS0tfAp8IFJhdGUgfCBTbG93LCBmYWludCB1bmRlcmx5aW5nIHN3aXJsIHwgRmFzdCwgZnVsbCBzd2lybCB1bmRlciB0aGUgbGVhZCB8IFNsb3csIGNlcmVtb25pYWwgZmxvYXQgfAp8IEhpIERlcHRoIGFuZCBMb3cgRGVwdGggfCBCYWNrZ3JvdW5kIG1vdmVtZW50IHwgRXh0ZW5kZWQtamFtIGZyZWFrb3V0IHwgVGhlIHN3aXJsIGlzIGEgbWFpbiB2b2ljZSBoZXJlIHwKfCBNaWMgRGlzdGFuY2UgfCBNb2RlcmF0ZSB8IENsb3NlciwgZm9yIGEgc3Ryb25nZXIgZWZmZWN0IHwgRmFydGhlciBiYWNrLCBmb3IgYSBnZW50bGVyIHN3ZWVwIHwKCk9mZiBpbiBTY2VuZSAxLgoKIyMjIERlbGF5IDEKCioqU2V0dGluZ3MqKgoKfCBDaGFubmVsIHwgQSB8IEIgfCBDIHwKfC0tLXwtLS18LS0tfC0tLXwKfCAqKlVzZWQgaW4gc2NlbmVzKiogfCAyIHwgMyB8IDQgfAp8ICoqVHlwZSoqIHwgUGluZy1Qb25nIHwgUGluZy1Qb25nIHwgUGluZy1Qb25nIHwKfCBUaW1lIHwgMzUwIG1zIHwgNDAwIG1zIHwgNTAwIG1zIHwKfCBGZWVkYmFjayB8IDI1JSB8IDM1JSB8IDQwJSB8CnwgTWl4IHwgMTAwJSB8IDEwMCUgfCAxMDAlIHwKfCBMZXZlbCB8IC0xMC41IGRCIHwgLTQuNSBkQiB8IC0zIGRCIHwKfCBCeXBhc3MgTW9kZSB8IE11dGUgSW4gfCBNdXRlIEluIHwgTXV0ZSBJbiB8CgoqKldoeSoqCgp8IENoYW5uZWwgfCBBIHwgQiB8IEMgfAp8LS0tfC0tLXwtLS18LS0tfAp8IFRpbWUgfCBCb3VuY2luZyBlY2hvIHN0YXJ0cyB0byBhcHBlYXIgfCBUcmFpbHMgZXh0ZW5kIHRoZSBsaW5lcyB8IExvbmcsIHNsb3cgYm91bmNlIHwKfCBGZWVkYmFjayB8IEEgY291cGxlIG9mIHJlcGVhdHMgfCBNb3JlIHRyYWlsIGJlaGluZCB0aGUgbGVhZCB8IFJlcGVhdHMgb3ZlcmxhcCBpbnRvIHRoZSB3YXNoIHwKfCBNaXggfCBXZXQgb25seTsgcm93IDUgY2FycmllcyB0aGUgZHJ5IGd1aXRhciB8IFNhbWUgYXMgQSB8IFNhbWUgYXMgQSB8CnwgTGV2ZWwgfCBMaWdodCwgYmVoaW5kIHRoZSByaWZmIHwgQ2xlYXJseSBhdWRpYmxlIHVuZGVyIHRoZSBsZWFkIHwgUGFydCBvZiB0aGUgYW1iaWVudCBiZWQgfAp8IEJ5cGFzcyBNb2RlIHwgTGV0cyB0aGUgdGFpbCByaW5nIGFmdGVyIGEgc2NlbmUgY2hhbmdlIHwgU2FtZSBhcyBBIHwgU2FtZSBhcyBBIHwKCiMjIyBSZXZlcmIgMQoKKipTZXR0aW5ncyoqCgp8IENoYW5uZWwgfCBBIHwgQiB8IEMgfCBEIHwKfC0tLXwtLS18LS0tfC0tLXwtLS18CnwgKipVc2VkIGluIHNjZW5lcyoqIHwgMSB8IDIgfCAzIHwgNCB8CnwgKipUeXBlKiogfCBTbWFsbCBDaGFtYmVyIHwgU21hbGwgQ2hhbWJlciB8IExhcmdlIEhhbGwgfCBMYXJnZSBIYWxsIHwKfCBUaW1lIHwgRGVmYXVsdCB8IERlZmF1bHQgfCBEZWZhdWx0IHwgNSBzIHwKfCBNaXggfCAxMDAlIHwgMTAwJSB8IDEwMCUgfCAxMDAlIHwKfCBMZXZlbCB8IC0xOSBkQiB8IC0xNSBkQiB8IC05LjUgZEIgfCAtMy41IGRCIHwKfCBCeXBhc3MgTW9kZSB8IE11dGUgSW4gfCBNdXRlIEluIHwgTXV0ZSBJbiB8IE11dGUgSW4gfAoKKipXaHkqKgoKfCBDaGFubmVsIHwgQSB8IEIgfCBDIHwgRCB8CnwtLS18LS0tfC0tLXwtLS18LS0tfAp8IFRpbWUgfCAtIHwgLSB8IC0gfCBUaGUgd2lkZXN0LCBtb3N0IHdhc2hlZC1vdXQgcmV2ZXJiIGluIHRoZSBwcmVzZXQgfAp8IE1peCB8IFdldCBvbmx5OyByb3cgNSBjYXJyaWVzIHRoZSBkcnkgZ3VpdGFyIHwgU2FtZSBhcyBBIHwgU2FtZSBhcyBBIHwgU2FtZSBhcyBBIHwKfCBMZXZlbCB8IFNob3J0LCB0aWdodCBhbWJpZW5jZSB3aXRoIG5vIHdhc2ggfCBBIGxpdHRsZSBtb3JlIHNwYWNlIHRoYW4gU2NlbmUgMSB8IE9wZW5zIHRoZSBzcGFjZSBhcm91bmQgdGhlIGxlYWQgfCBBIGZ1bGwsIGZsb2F0aW5nIHdhc2ggfAp8IEJ5cGFzcyBNb2RlIHwgTGV0cyB0aGUgdGFpbCByaW5nIGFmdGVyIGEgc2NlbmUgY2hhbmdlIHwgU2FtZSBhcyBBIHwgU2FtZSBhcyBBIHwgU2FtZSBhcyBBIHwKCiMjIFNjZW5lcwoKKipPbioqIGFuZCAqKk9mZioqIHNob3cgd2hldGhlciB0aGUgYmxvY2sgaXMgZW5nYWdlZC4gVGhlIGxldHRlciBpcyB0aGUgY2hhbm5lbC4gU2V0IHRoZSBjaGFubmVsIGV2ZW4gd2hlbiB0aGUgYmxvY2sgaXMgT2ZmLgoKfCBTY2VuZSB8IERyaXZlIHwgQW1wIHwgQ2FiIHwgQ2hvcnVzIHwgUm90YXJ5IHwgRGVsYXkgfCBSZXZlcmIgfAp8LS0tfC0tLXwtLS18LS0tfC0tLXwtLS18LS0tfC0tLXwKfCAqKjEuIENoYW1zaW4gUmlmZioqIHwgT24gQSB8IE9uIEEgfCBPbiBBIHwgT2ZmIEEgfCBPZmYgQSB8IE9mZiBDIHwgT24gQSB8CnwgKioyLiBBcmNoYW5nZWwgVGh1bmRlcmJpcmQqKiB8IE9uIEIgfCBPbiBCIHwgT24gQSB8IE9uIEEgfCBPbiBBIHwgT24gQSB8IE9uIEIgfAp8ICoqMy4gRGVlcnRvbmUgQXNjZW5zaW9uKiogfCBPbiBDIHwgT24gQyB8IE9uIEIgfCBPbiBCIHwgT24gQiB8IE9uIEIgfCBPbiBDIHwKfCAqKjQuIFBoYWxsdXMgRGVpIERyZWFtaW5nKiogfCBPZmYgQSB8IE9uIEQgfCBPbiBDIHwgT24gQyB8IE9uIEMgfCBPbiBDIHwgT24gRCB8CgojIyMgU2NlbmUgbm90ZXMKCnwgU2NlbmUgfCBSb2xlIHwgUGlja3VwIHwgVXNlIGl0IGZvciB8CnwtLS18LS0tfC0tLXwtLS18CnwgMS4gQ2hhbXNpbiBSaWZmIHwgUmh5dGhtIHwgQnJpZGdlIHwgRHJ5LCBkcml2aW5nIGZ1enogcmlmZnMgfAp8IDIuIEFyY2hhbmdlbCBUaHVuZGVyYmlyZCB8IFJoeXRobSBWYXJpYXRpb24gfCBCcmlkZ2UgfCBUaGUgdGlsdCBmcm9tIGRyaXZpbmcgcm9jayB0b3dhcmQgcHN5Y2ggcml0dWFsOyBnYWluIGFuZCB3aWR0aCBib3RoIGNvbWUgdXAgfAp8IDMuIERlZXJ0b25lIEFzY2Vuc2lvbiB8IExlYWQgfCBCcmlkZ2Ugb24gdGhlIERlbG9zLCBuZWNrIG9uIHRoZSBLaWVzZWwgSyB8IEV4dGVuZGVkIGphbXMgYW5kIHJpdHVhbCBmcmVha291dHMgfAp8IDQuIFBoYWxsdXMgRGVpIERyZWFtaW5nIHwgQ2xlYW4gLyBBbWJpZW50IHwgTmVjayBvciBtaWRkbGUgfCBGcmFnaWxlLCBlZGdlLW9mLWNsZWFuIGNlcmVtb25pYWwgcGFzc2FnZXMgfAoKKipUYWlsczoqKiBTY2VuZSA0J3MgZGVsYXkgcmVwZWF0cyByaW5nIGludG8gU2NlbmUgMSwgYmVjYXVzZSBEZWxheSAxIHN0YXlzIG9uIENoYW5uZWwgQyB0aGVyZS4gRXZlcnkgb3RoZXIgY2hhbmdlIG1vdmVzIHRoZSBkZWxheSBvciByZXZlcmIgdG8gYSBuZXcgY2hhbm5lbCwgd2hpY2ggY3V0cyBpdHMgdGFpbC4gSWYgeW91IHdhbnQgdGhlIGJpZyBoYWxsIHRvIHJpbmcgb3ZlciBhIHJpZmYsIHB1dCBTY2VuZSA0J3MgcmV2ZXJiIGluIFJldmVyYiAyIG9uIHJvdyA0LgoKIyMgRGlhbGluZyBpdCBpbgoKMS4gKipTZXQgbGV2ZWxzIGZpcnN0LioqIE1hdGNoIFNjZW5lcyAxLCAyIGFuZCA0IHdpdGggZWFjaCBhbXAgY2hhbm5lbCdzIExldmVsLCB0aGVuIHNldCBTY2VuZSAzIGFib3V0IDEtMiBkQiBoaWdoZXIuCjIuICoqRnV6eiB0b28gZ2F0ZWQgb3Igc3B1dHRlcnk6KiogcmFpc2UgeW91ciBndWl0YXIgdm9sdW1lIHRvIGZ1bGwsIHRoZW4gcmFpc2UgRHJpdmUgMSBEcml2ZSB0byA3LjAuCjMuICoqRnV6eiB0b28gd29vbGx5IG9yIG11ZGR5OioqIGxvd2VyIEFtcCBCYXNzIHRvIDQuMCwgdGhlbiBsb3dlciBEcml2ZSAxIERyaXZlIGJ5IDEuMC4KNC4gKipMZWFkIGdldHMgbG9zdDoqKiByYWlzZSB0aGUgUEkgRnV6eiBUb25lIHRvIDcuMCwgdGhlbiByYWlzZSB0aGUgQW1wIE1pZCB0byBhYm91dCA2LjUuCjUuICoqVG9vIGZpenp5OioqIG1vdmUgdGhlIER5bmFtaWMgMSBtaWMgdG8gUG9zaXRpb24gNC4wLCB0aGVuIHNldCB0aGUgQ2FiIEhpZ2ggQ3V0IHRvIGFib3V0IDcwMDAgSHouCjYuICoqU3dpcmwgbWFrZXMgeW91IHNlYXNpY2s6KiogbG93ZXIgUm90YXJ5IEhpIERlcHRoIGFuZCBMb3cgRGVwdGggYnkgMTUlIGJlZm9yZSB0b3VjaGluZyBDaG9ydXMuCjcuICoqU2NlbmUgNCB0b28gd2FzaGVkIG91dDoqKiBsb3dlciBSZXZlcmIgTGV2ZWwgdG8gLTcgZEIsIHRoZW4gc2hvcnRlbiBUaW1lIHRvIDMuNSBzLgo4LiAqKlNjZW5lIDQgbm90IGJpZyBlbm91Z2g6KiogcmFpc2UgUmV2ZXJiIExldmVsIHRvIC0xLjUgZEIsIHRoZW4gcmFpc2UgRGVsYXkgRmVlZGJhY2sgdG8gNTAlLgo5LiAqKlZvbHVtZSBqdW1wcyBvciBzb3VuZHMgaG9sbG93IHdoZW4gYW4gZWZmZWN0IHR1cm5zIG9uIG9yIG9mZjoqKiBjaGVjayB0aGF0IE1peCBpcyAxMDAlIGFuZCBCeXBhc3MgTW9kZSBpcyBNdXRlIEluIG9uIERlbGF5IDEgYW5kIFJldmVyYiAxLgoKIyMgV2hhdCBJIGNvdWxkIGFuZCBjb3VsZG4ndCBjb25maXJtCgotICoqQ29uZmlybWVkOioqIHRoZSBhbXAsIGRyaXZlLCBjYWIsIGNob3J1cywgZGVsYXkgYW5kIHJldmVyYiBtb2RlbCBuYW1lcywgYW5kIHRoZSBjYWIgUG9zaXRpb24gYW5kIERpc3RhbmNlIHJhbmdlcy4KLSAqKkRyaXZlIDEgTGV2ZWwqKiBydW5zIDAtMTAgb24gdGhlIHVuaXQuIDUuMCBzdGFuZHMgZm9yIHVuaXR5IGFuZCA2LjUgZm9yIGEgc21hbGwgbGVhZCBib29zdCwgc28gc2V0IGJvdGggYnkgZWFyLgotICoqUm90YXJ5IE1pYyBEaXN0YW5jZToqKiBGcmFjdGFsJ3MgZ3VpZGUgZ2l2ZXMgbm8gdW5pdC4gVHJlYXQgMjIsIDM1IGFuZCA0NSBhcyBjbG9zZSwgbWVkaXVtIGFuZCBmYXIuIFRoZSBndWlkZSBhbHNvIHNwbGl0cyBEZXB0aCBpbnRvIEhpIERlcHRoIGFuZCBMb3cgRGVwdGgsIHNvIHNldCBib3RoLgotICoqTm90IGNvbmZpcm1lZDoqKiBleGFjdCBvbi1zY3JlZW4gcmFuZ2VzIGZvciBzb21lIENob3J1cywgUm90YXJ5LCBEZWxheSBhbmQgUmV2ZXJiIGNvbnRyb2xzLiBJZiBhIGNvbnRyb2wgcmVhZHMgZGlmZmVyZW50bHkgb24geW91ciB1bml0LCBmb2xsb3cgdGhlIFdoeSBncmlkLgotICoqTXkgY2hvaWNlOioqIEFuYWxvZyBTdGVyZW8gZm9yIHRoZSBTY2VuZSAzIGNob3J1cywgdG8gbWF0Y2ggdGhlIG90aGVyIHNjZW5lcy4KLSBUaGUgYmFuZCdzIGFjdHVhbCBnZWFyIGlzIG5vdCByZWxpYWJseSBkb2N1bWVudGVkLCBzbyBldmVyeSBtb2RlbCBpcyBhIHNvdW5kLWFsaWtlIGNob2ljZS4KLSBUaGUgRnJhY3RhbCB3aWtpIGJsb2NrcyBkaXJlY3QgcGFnZSByZWFkaW5nLCBzbyBpdHMgZGV0YWlscyBjYW1lIGZyb20gc2VhcmNoIGV4Y2VycHRzLgoKIyMgU291cmNlcwoKLSBbQXhlLUZ4IElJSSBEb3dubG9hZHMsIEZpcm13YXJlIFVwZGF0ZXNdKGh0dHBzOi8vd3d3LmZyYWN0YWxhdWRpby5jb20vYXhlLWZ4LWlpaS1kb3dubG9hZHMvKQotIFtBeGUtRnggSUlJIEZpcm13YXJlIDMyLjAyIFJlbGVhc2Ug4oCUIEZyYWN0YWwgQXVkaW8gRm9ydW1dKGh0dHBzOi8vZm9ydW0uZnJhY3RhbGF1ZGlvLmNvbS90aHJlYWRzL2F4ZS1meC1paWktZmlybXdhcmUtMzItMDItcmVsZWFzZS4yMTk0OTIvKQotIFtGcmFjdGFsIEF1ZGlvIEFNUCBtb2RlbHM6IEJyaXQgSk00NSAoTWFyc2hhbGwgSlRNIDQ1KSDigJQgRnJhY3RhbCBBdWRpbyBGb3J1bV0oaHR0cHM6Ly9mb3J1bS5mcmFjdGFsYXVkaW8uY29tL3RocmVhZHMvZnJhY3RhbC1hdWRpby1hbXAtbW9kZWxzLWJyaXQtam00NS1tYXJzaGFsbC1qdG0tNDUuMTEyMDMwL3BhZ2UtMikKLSBbRnV6eiBQZWRhbHMg4oCUIEZyYWN0YWwgQXVkaW8gRm9ydW1dKGh0dHBzOi8vZm9ydW0uZnJhY3RhbGF1ZGlvLmNvbS90aHJlYWRzL2Z1enotcGVkYWxzLjE5NDg4NC8pCi0gW0Z1enogY2FwYWJpbGl0aWVzIG9mIHRoZSBJSUkg4oCUIEZyYWN0YWwgQXVkaW8gRm9ydW1dKGh0dHBzOi8vZm9ydW0uZnJhY3RhbGF1ZGlvLmNvbS90aHJlYWRzL2Z1enotY2FwYWJpbGl0aWVzLW9mLXRoZS1paWkuMTU1MjQ4LykKLSBbUm90YXJ5IGJsb2NrIOKAlCBGcmFjdGFsIEF1ZGlvIFdpa2ldKGh0dHBzOi8vd2lraS5mcmFjdGFsYXVkaW8uY29tL3dpa2kvaW5kZXgucGhwP3RpdGxlPVJvdGFyeV9ibG9jaykKLSBbQkxPQ0tTIEdVSURFIChEZWxheSBUeXBlcyByZWZlcmVuY2UpIOKAlCBGcmFjdGFsIEF1ZGlvXShodHRwczovL3d3dy5mcmFjdGFsYXVkaW8uY29tL2Rvd25sb2Fkcy9tYW51YWxzL2Zhcy1ndWlkZXMvRnJhY3RhbC1BdWRpby1CbG9ja3MtR3VpZGUucGRmKQotIFtBbnkgZmFucyBvZiBBbW9uIETDvMO8bCBJST8g4oCUIFN0cmF0LVRhbGsgRm9ydW1dKGh0dHBzOi8vc3RyYXQtdGFsay5jb20vdGhyZWFkcy9hbnktZmFucy1vZi1hbW9uLWR1dWwtaWkuNjA1MTQ0LykKLSBbU2V5bW91ciBEdW5jYW4gSG90IFJhaWxzIC8gQ29vbCBSYWlscyAvIFZpbnRhZ2UgUmFpbHMgZm9yIFN0cmF0IOKAlCBzcGVjc10oaHR0cHM6Ly93d3cuc2V5bW91cmR1bmNhbi5jb20vc2luZ2xlLXByb2R1Y3QvY29vbC1yYWlscy1zdHJhdCkg4oCUIERDIHJlc2lzdGFuY2UgZm9yIGVhY2ggcmFpbCBwaWNrdXAKLSBbRnJhY3RhbCBBdWRpbyBXaWtpOiBBbXAgbW9kZWxzXShodHRwczovL3dpa2kuZnJhY3RhbGF1ZGlvLmNvbS93aWtpL2luZGV4LnBocD90aXRsZT1BbXBfbW9kZWxzKQotIFtGcmFjdGFsIEF1ZGlvIFdpa2k6IFByZXNldHMgKHNlcmllcyBhbmQgcGFyYWxsZWwgcm91dGluZyldKGh0dHBzOi8vd2lraS5mcmFjdGFsYXVkaW8uY29tL3dpa2kvaW5kZXgucGhwP3RpdGxlPVByZXNldHMpCi0gW0ZyYWN0YWwgZm9ydW06IEZpcm13YXJlIDM0LjAwIHB1YmxpYyBiZXRhXShodHRwczovL2ZvcnVtLmZyYWN0YWxhdWRpby5jb20vdGhyZWFkcy9heGUtZngtaWlpLWZpcm13YXJlLTM0LTAwLXB1YmxpYy1iZXRhLjIyMzk5MS8pCi0gW0ZyYWN0YWwgQXVkaW8gV2lraTogRHJpdmUgYmxvY2tdKGh0dHBzOi8vd2lraS5mcmFjdGFsYXVkaW8uY29tL3dpa2kvaW5kZXgucGhwP3RpdGxlPURyaXZlX2Jsb2NrKQotIFtGcmFjdGFsIGZvcnVtOiBMaXN0IG9mIER5bmFDYWJzXShodHRwczovL2ZvcnVtLmZyYWN0YWxhdWRpby5jb20vdGhyZWFkcy9saXN0LW9mLWR5bmFjYWJzLjE5ODYwMC8pCg==</script>
+<script>
+const D={"first": "amp-1", "scenes": [{"n": 1, "name": "Chamsin Riff", "role": "Rhythm", "pickup": "Bridge", "use": "Dry, driving fuzz riffs", "st": {"drive-1": ["On", "A"], "amp-1": ["On", "A"], "cab-1": ["On", "A"], "chorus-1": ["Off", "A"], "rotary-1": ["Off", "A"], "delay-1": ["Off", "C"], "reverb-1": ["On", "A"]}}, {"n": 2, "name": "Archangel Thunderbird", "role": "Rhythm Variation", "pickup": "Bridge", "use": "The tilt from driving rock toward psych ritual; gain and width both come up", "st": {"drive-1": ["On", "B"], "amp-1": ["On", "B"], "cab-1": ["On", "A"], "chorus-1": ["On", "A"], "rotary-1": ["On", "A"], "delay-1": ["On", "A"], "reverb-1": ["On", "B"]}}, {"n": 3, "name": "Deertone Ascension", "role": "Lead", "pickup": "Bridge on the Delos, neck on the Kiesel K", "use": "Extended jams and ritual freakouts", "st": {"drive-1": ["On", "C"], "amp-1": ["On", "C"], "cab-1": ["On", "B"], "chorus-1": ["On", "B"], "rotary-1": ["On", "B"], "delay-1": ["On", "B"], "reverb-1": ["On", "C"]}}, {"n": 4, "name": "Phallus Dei Dreaming", "role": "Clean / Ambient", "pickup": "Neck or middle", "use": "Fragile, edge-of-clean ceremonial passages", "st": {"drive-1": ["Off", "A"], "amp-1": ["On", "D"], "cab-1": ["On", "C"], "chorus-1": ["On", "C"], "rotary-1": ["On", "C"], "delay-1": ["On", "C"], "reverb-1": ["On", "D"]}}], "data": {"drive-1": {"A": [["Used in scenes", "1", ""], ["Type", "Bender Fuzz", ""], ["Drive", "5.5", "Gritty, more scooped than a Fuzz Face"], ["Tone", "Default", "-"], ["Level", "5.0", "About unity; lets the amp carry the rest of the gain"]], "B": [["Used in scenes", "2", ""], ["Type", "Bender Fuzz", ""], ["Drive", "6.5", "More push than Scene 1"], ["Tone", "Default", "-"], ["Level", "5.0", "About unity; lets the amp carry the rest of the gain"]], "C": [["Used in scenes", "3", ""], ["Type", "PI Fuzz", ""], ["Drive", "6.5", "Thick, sustained Big Muff-style fuzz"], ["Tone", "6.0", "Keeps enough top end to avoid the classic Muff scoop-out under a Plexi"], ["Level", "6.5", "Lead boost"]]}, "amp-1": {"A": [["Used in scenes", "1", ""], ["Type", "PLEXI 100W HIGH", ""], ["Role", "Rhythm", ""], ["Based on", "1969 Marshall 100W Plexi", ""], ["Gain", "5.0", "Open Plexi breakup, driving but controlled"], ["Bass", "5.0", "Kept tight for riff clarity"], ["Treble", "6.0", "Pick attack cuts through the fuzz"], ["Master Volume", "6.5", "Reference setting"], ["Level", "Reference", "Match scenes here; Master Volume also changes the tone"]], "B": [["Used in scenes", "2", ""], ["Type", "PLEXI 100W HIGH", ""], ["Role", "Rhythm variation", ""], ["Based on", "1969 Marshall 100W Plexi", ""], ["Gain", "6.0", "Fuller push than Scene 1"], ["Bass", "5.5", "Slightly fuller low end"], ["Treble", "6.0", "Keeps clarity under the added chorus"], ["Master Volume", "7.0", "Louder, harder-pushed section"], ["Level", "Match A by ear", "Match scenes here; Master Volume also changes the tone"]], "C": [["Used in scenes", "3", ""], ["Type", "PLEXI 100W HIGH", ""], ["Role", "Lead", ""], ["Based on", "1969 Marshall 100W Plexi", ""], ["Gain", "7.5", "Maximum sustain for extended lead lines"], ["Bass", "5.0", "Tightened so the PI Fuzz's low mids don't get muddy"], ["Treble", "6.5", "Cuts through the denser fuzz"], ["Master Volume", "7.5", "Sits on top of the mix"], ["Level", "1-2 dB above A", "Lead lift"]], "D": [["Used in scenes", "4", ""], ["Type", "PLEXI 100W HIGH", ""], ["Role", "Clean / ambient", ""], ["Based on", "1969 Marshall 100W Plexi", ""], ["Gain", "2.5", "Just past clean, with a whisper of valve grit"], ["Bass", "5.5", "Fuller, more spacious base tone"], ["Treble", "5.5", "Softer than the driven scenes"], ["Master Volume", "5.5", "Quieter, so the scene breathes"], ["Level", "Match A by ear, or slightly under", "This scene can sit a little lower"]]}, "cab-1": {"A": [["Used in scenes", "1, 2", ""], ["Slot 1: Cab", "4x12 1960TV", "Marshall-style 4x12, a stand-in for a Plexi-era rig"], ["Slot 1: Mic", "Dynamic 1", "Tight and forward for driving riffs"], ["Slot 1: Position", "3.0", "Just off the cap keeps the bite"], ["Slot 1: Distance", "1.2 cm", "Close and direct"], ["Slot 1: Level", "0 dB", ""], ["Slot 2: Cab", "4x12 1960TV", "Same cab as slot 1 with a second mic"], ["Slot 2: Mic", "Ribbon", "Adds body"], ["Slot 2: Position", "5.0", "Darker spot than slot 1"], ["Slot 2: Distance", "5.0 cm", "Farther than slot 1, so it adds body, not attack"], ["Slot 2: Level", "-5 dB", "Keeps slot 1's attack in charge"], ["Auto Align", "Run", "Two mics are blended"]], "B": [["Used in scenes", "3", ""], ["Slot 1: Cab", "4x12 1960TV", "Marshall-style 4x12, a stand-in for a Plexi-era rig"], ["Slot 1: Mic", "Dynamic 1", "Tight and forward for driving riffs"], ["Slot 1: Position", "3.5", "Slightly darker under the thicker fuzz"], ["Slot 1: Distance", "2.2 cm", "Backed off, so it is smoother under long sustain"], ["Slot 1: Level", "0 dB", ""], ["Slot 2: Cab", "4x12 1960TV", "Same cab as slot 1 with a second mic"], ["Slot 2: Mic", "Ribbon", "Adds body"], ["Slot 2: Position", "5.0", "Darker spot than slot 1"], ["Slot 2: Distance", "8.5 cm", "Backed off to match slot 1"], ["Slot 2: Level", "-5 dB", "Keeps slot 1's attack in charge"], ["Auto Align", "Run", "Two mics are blended"]], "C": [["Used in scenes", "4", ""], ["Slot 1: Cab", "4x12 1960TV", "Marshall-style 4x12, a stand-in for a Plexi-era rig"], ["Slot 1: Mic", "Condenser", "Open, airy top end"], ["Slot 1: Position", "6.5", "Darker and softer"], ["Slot 1: Distance", "13.0 cm", "Sits back so chorus, rotary and reverb carry the scene"], ["Slot 1: Level", "0 dB", ""], ["Slot 2: Cab", "Off", "-"], ["Slot 2: Mic", "-", "-"], ["Slot 2: Position", "-", "-"], ["Slot 2: Distance", "-", "-"], ["Slot 2: Level", "-", "-"], ["Auto Align", "Not needed", "Only one mic in use"]]}, "chorus-1": {"A": [["Used in scenes", "2", ""], ["Type", "Analog Stereo", ""], ["Rate", "0.5 Hz", "Slow movement"], ["Depth", "30%", "Subtle width"], ["Mix", "20%", "Doesn't blur the riff"]], "B": [["Used in scenes", "3", ""], ["Type", "Analog Stereo", ""], ["Rate", "0.7 Hz", "Faster and more disorienting"], ["Depth", "40%", "Wider under the lead"], ["Mix", "25%", "More obvious than Scene 2"]], "C": [["Used in scenes", "4", ""], ["Type", "Analog Stereo", ""], ["Rate", "0.4 Hz", "Slowest and most lush"], ["Depth", "55%", "Deep enough to be a main texture"], ["Mix", "40%", "A primary texture now, not an accent"]]}, "rotary-1": {"A": [["Used in scenes", "2", ""], ["Rate", "1.0 Hz", "Slow, faint underlying swirl"], ["Hi Depth and Low Depth", "35%", "Background movement"], ["Mic Distance", "35", "Moderate"]], "B": [["Used in scenes", "3", ""], ["Rate", "4.0 Hz", "Fast, full swirl under the lead"], ["Hi Depth and Low Depth", "65%", "Extended-jam freakout"], ["Mic Distance", "22", "Closer, for a stronger effect"]], "C": [["Used in scenes", "4", ""], ["Rate", "1.3 Hz", "Slow, ceremonial float"], ["Hi Depth and Low Depth", "60%", "The swirl is a main voice here"], ["Mic Distance", "45", "Farther back, for a gentler sweep"]]}, "delay-1": {"A": [["Used in scenes", "2", ""], ["Type", "Ping-Pong", ""], ["Time", "350 ms", "Bouncing echo starts to appear"], ["Feedback", "25%", "A couple of repeats"], ["Mix", "100%", "Wet only; row 5 carries the dry guitar"], ["Level", "-10.5 dB", "Light, behind the riff"], ["Bypass Mode", "Mute In", "Lets the tail ring after a scene change"]], "B": [["Used in scenes", "3", ""], ["Type", "Ping-Pong", ""], ["Time", "400 ms", "Trails extend the lines"], ["Feedback", "35%", "More trail behind the lead"], ["Mix", "100%", "Wet only; row 5 carries the dry guitar"], ["Level", "-4.5 dB", "Clearly audible under the lead"], ["Bypass Mode", "Mute In", "Lets the tail ring after a scene change"]], "C": [["Used in scenes", "4", ""], ["Type", "Ping-Pong", ""], ["Time", "500 ms", "Long, slow bounce"], ["Feedback", "40%", "Repeats overlap into the wash"], ["Mix", "100%", "Wet only; row 5 carries the dry guitar"], ["Level", "-3 dB", "Part of the ambient bed"], ["Bypass Mode", "Mute In", "Lets the tail ring after a scene change"]]}, "reverb-1": {"A": [["Used in scenes", "1", ""], ["Type", "Small Chamber", ""], ["Time", "Default", "-"], ["Mix", "100%", "Wet only; row 5 carries the dry guitar"], ["Level", "-19 dB", "Short, tight ambience with no wash"], ["Bypass Mode", "Mute In", "Lets the tail ring after a scene change"]], "B": [["Used in scenes", "2", ""], ["Type", "Small Chamber", ""], ["Time", "Default", "-"], ["Mix", "100%", "Wet only; row 5 carries the dry guitar"], ["Level", "-15 dB", "A little more space than Scene 1"], ["Bypass Mode", "Mute In", "Lets the tail ring after a scene change"]], "C": [["Used in scenes", "3", ""], ["Type", "Large Hall", ""], ["Time", "Default", "-"], ["Mix", "100%", "Wet only; row 5 carries the dry guitar"], ["Level", "-9.5 dB", "Opens the space around the lead"], ["Bypass Mode", "Mute In", "Lets the tail ring after a scene change"]], "D": [["Used in scenes", "4", ""], ["Type", "Large Hall", ""], ["Time", "5 s", "The widest, most washed-out reverb in the preset"], ["Mix", "100%", "Wet only; row 5 carries the dry guitar"], ["Level", "-3.5 dB", "A full, floating wash"], ["Bypass Mode", "Mute In", "Lets the tail ring after a scene change"]]}}, "blocks": {"in-1": {"title": "In 1", "full": "Input 1", "note": "Your guitar comes in here.", "par": null}, "drive-1": {"title": "Drive 1", "full": null, "note": null, "par": null}, "amp-1": {"title": "Amp 1", "full": null, "note": null, "par": null}, "cab-1": {"title": "Cab 1", "full": null, "note": null, "par": null}, "chorus-1": {"title": "Chorus 1", "full": null, "note": null, "par": null}, "rotary-1": {"title": "Rotary 1", "full": null, "note": null, "par": null}, "send": {"title": "Send", "full": "Send", "note": "Carries the dry signal down to the Return on row 5.", "par": null}, "delay-1": {"title": "Delay 1", "full": null, "note": null, "par": 5}, "reverb-1": {"title": "Reverb 1", "full": null, "note": null, "par": 5}, "return": {"title": "Return", "full": "Return", "note": "Picks up what the Send delivers. The dry line carries on from here, and the row 4 effects branch off it.", "par": null}, "out-1": {"title": "Out 1", "full": "Output 1", "note": "The dry line plus the row 4 effects, mixed.", "par": null}}};let sc=D.scenes[0],sel=D.first;
+const $=(q,r=document)=>[...r.querySelectorAll(q)],E=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function draw(){
+ $('#bar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==sc.n));
+ document.getElementById('info').innerHTML=`<strong>${sc.n}. ${E(sc.name)}</strong> <span>${E(sc.role)}. ${E(sc.pickup)}. ${E(sc.use)}.</span>`;
+ $('.b').forEach(g=>{const id=g.dataset.id,st=sc.st[id];g.classList.toggle('sel',id==sel);if(!st)return;
+  const off=st[0]=='Off';g.classList.toggle('off',off);g.querySelector('.bc').textContent=(off?'Off ':'')+st[1];
+  g.setAttribute('aria-label',`${D.blocks[id].title}, ${st[0]}, channel ${st[1]}`);
+  $(`[data-w="${id}"]`).forEach(w=>w.classList.toggle('dim',off))});
+ $('.cg [data-ch]').forEach(c=>{const st=sc.st[c.closest('table').dataset.b];c.classList.toggle('cur',st[0]=='On'&&st[1]==c.dataset.ch)});
+ $('main tr[data-s]').forEach(r=>$('td,th',r).forEach(c=>c.classList.toggle('cur',r.dataset.s==sc.n)));
+ const b=D.blocks[sel],st=sc.st[sel],d=document.getElementById('det');
+ if(!st){d.innerHTML=`<h2>${b.full}</h2><p>${E(b.note)}</p>`;return}
+ const rows=(D.data[sel][st[1]]||[]).filter(r=>r[0]!='Used in scenes'&&!(r[1]=='-'&&(r[2]=='-'||!r[2])));
+ d.innerHTML=`<h2>${b.title}, channel ${st[1]}</h2><p>${st[0]=='On'?'On in this scene.':'Off in this scene. '+(D.data[sel][st[1]]?'Set it to channel '+st[1]+' even while it is off.':'Channel '+st[1]+' has no settings to enter.')} <a href="#block-${sel}">Compare all channels</a></p><table>${rows.map(r=>`<tr><th scope="row">${E(r[0])}</th><td>${E(r[1])}</td><td>${E(r[2]=='-'?'':r[2])}</td></tr>`).join('')}</table>`;
+}
+$('#bar button').forEach(b=>b.onclick=()=>{sc=D.scenes.find(s=>s.n==b.dataset.n);draw()});
+$('.b').forEach(g=>{const f=()=>{sel=g.dataset.id;draw()};g.onclick=f;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}});
+draw();
+</script></body></html>
