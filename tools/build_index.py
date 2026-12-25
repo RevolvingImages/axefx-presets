@@ -82,10 +82,19 @@ def notes(tuning):
     return " ".join(re.findall(r"[A-G][#b]?", tuning))
 
 
-def picture(g):
+def webp_size(path):
+    """Width and height attributes for a WebP with transparency, so the page doesn't jump while photos load."""
+    head = path.read_bytes()[:30]
+    if head[8:16] != b"WEBPVP8X":
+        return ""
+    width, height = (int.from_bytes(head[i:i + 3], "little") + 1 for i in (24, 27))
+    return f' width="{width}" height="{height}"'
+
+
+def picture(g, crop=None):
     if g["Photo"]:
-        return f'<img src="guitars/{esc(g["Photo"])}" alt="" loading="lazy">'
-    return draw(g)
+        return f'<img src="guitars/{esc(g["Photo"])}"{webp_size(SITE / "guitars" / g["Photo"])} alt="" loading="lazy">'
+    return draw(g, crop=crop)
 
 
 def card(g):
@@ -119,7 +128,7 @@ def details(g):
             specs.append([LABELS.get(key, key), value])
     return {"name": g["name"], "style": g["Style"], "custom": g["Custom"] == "Y", "specs": specs,
             "presets": [[p["file"], p["title"], p["style"]] for p in g["presets"]],
-            "photo": [g["Photo Credit"], g["Photo Source"], g["Photo Note"]] if g["Photo"] else None}
+            "photo": [g["Photo Credit"], g["Photo Source"], g["Photo Note"]] if g["Photo"] and g["Photo Credit"] else None}
 
 
 def options(values):
@@ -151,14 +160,17 @@ write("guitars.html",
       tunings=options(g["Tuning Name"] for g in guitars),
       data=json.dumps({g["slug"]: details(g) for g in guitars}, ensure_ascii=False).replace("</", "<\\/"))
 
-shown = min(HOME_ROW, len(guitars))
-step = len(guitars) / shown
+row = [g for g in guitars if g["Photo"]]
+if len(row) < HOME_ROW:
+    row = guitars
+shown = min(HOME_ROW, len(row))
+step = len(row) / shown
 write("index.html",
       total=len(guitars),
-      row="\n".join(f'<li><a href="guitars.html#{g["slug"]}" aria-label="{esc(g["name"])}, {esc(g["Style"])}">{draw(g)}</a></li>'
-                    for g in (guitars[int(i * step)] for i in range(shown))),
+      row="\n".join(f'<li><a href="guitars.html#{g["slug"]}" aria-label="{esc(g["name"])}, {esc(g["Style"])}">{picture(g)}</a></li>'
+                    for g in (row[int(i * step)] for i in range(shown))),
       presets="\n".join(
-          f'<li><a href="presets/{esc(p["file"])}"><i>{draw(p["match"], crop="body") if p["match"] else ""}</i>'
+          f'<li><a href="presets/{esc(p["file"])}"><i>{picture(p["match"], crop="body") if p["match"] else ""}</i>'
           f'<div><h3>{esc(p["title"])}</h3><p>{esc(p["style"])}</p></div>'
           f'<div class="rig"><p>{esc(p["guitar"])}</p><p>{esc(p["tuning"])}</p></div></a></li>' for p in presets))
 print(f"Linked {len(presets)} presets and {len(guitars)} guitars")
