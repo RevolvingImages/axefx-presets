@@ -1,48 +1,48 @@
 Brand,Model,Custom,Style,Finish,Body Wood,Top Wood,Fretboard,Strings,Scale,Tuning,Tuning Name,Gauge,Bridge,Neck Radius,Configuration,Bridge Pickup,Neck / Middle Pickup,Active/Passive,Notes
 BC Rich,Mockingbird Pro X,N,Black Burl,Clear Gloss,Mahogany,Burled Maple,Ebony,6,24.625,DADGBE,Drop D,09-46,Fixed,"12""",HH,EMG 81,EMG 60,Active,
-Fender,Squier Stratocaster,N,White w/ Blue Pickguard,Clear Gloss,Basswood,,Rosewood,6,25.5,EADGBE,Standard 6,,Tremolo,"9.5""",HSS,Seymour Duncan Hot Rails,Ceramic Single Coil / Ceramic Single Coil,Passive,Unplayable
+Fender,Squier Stratocaster,N,White w/ Blue Pickguard,Clear Gloss,Basswood,n/a,Rosewood,6,25.5,EADGBE,Standard 6,Unknown,Tremolo,"9.5""",HSS,Seymour Duncan Hot Rails,Ceramic Single Coil / Ceramic Single Coil,Passive,Unplayable
 Framus,Stormbender,N,Nirvana Black,Satin Matte,Mahogany,Flamed Maple,Ebony,6,25.5,CGCGCE,Open C,10-52,Evertune,"12""",HH,Fishman Fluence Devin Townsend,Fishman Fluence Devin Townsend,Active,
 Halo,Clarus,N,Orange / Black Burst,Clear Gloss,Mahogany,Flamed Maple,Ebony,12,25,EADGBE,Standard 12,10-46,Fixed,"16""",HSH,Seymour Duncan '59,Seymour Duncan Five-Two / Five-Two,Passive,
 Halo,V-7,Y,Black / Grey Burst,Satin Matte,Alder,Flamed Maple,Pale Moon Ebony,7,25.5-28,F#C#F#BEG#C#,Drop F#,12-80,Fixed,,HH,Fishman Fluence Modern,Fishman Fluence Modern,Active,"Multiscale, Stringjoy strings"
-Halo,Merus,N,Grey,Clear Gloss,Alder,Flamed Maple,,7,27,BEADGBE,Standard 7,,Evertune,,HH,Bare Knuckle Juggernaut,Bare Knuckle Juggernaut,Passive,
-Halo,Octavia,N,Cali Burst,Clear Gloss,Mahogany,Poplar Burl,Ebony,5,34-37,BEADG,Standard 5,,Fixed,,HH,Nordstrand Big Singles,Nordstrand Big Singles,Active,"Bass, Multiscale"
-Ibanez,JPM100 P2,N,Picasso,Clear Gloss,Basswood,,,6,25,EADGBE,Standard 6,09-46,LoPro Edge,,HH,DiMarzio Steve's Special,DiMarzio Air Norton,Passive,
-Ibanez,JS100,N,White,Clear Gloss,Basswood,,Rosewood,6,25.5,EADGBE,Standard 6,,Floyd Rose,,HH,Ibanez Axis Humbucker 2,Ibanez Axis Humbucker 1,Passive,
-Ibanez,RG7620,N,Vampire Red,Clear Gloss,Basswood,,,7,25.5,BEADGBE,Standard 7,09-52,LoPro Edge 7,,HH,Seymour Duncan Nazgul,Seymour Duncan Sentient,Passive,
+Halo,Merus,N,Grey,Clear Gloss,Alder,Flamed Maple,,7,27,BEADGBE,Standard 7,Unknown,Evertune,,HH,Bare Knuckle Juggernaut,Bare Knuckle Juggernaut,Passive,
+Halo,Octavia,N,Cali Burst,Clear Gloss,Mahogany,Poplar Burl,Ebony,5,34-37,BEADG,Standard 5,Unknown,Fixed,,HH,Nordstrand Big Singles,Nordstrand Big Singles,Active,"Bass, Multiscale"
+Ibanez,JPM100 P2,N,Picasso,Clear Gloss,Basswood,n/a,,6,25,EADGBE,Standard 6,09-46,LoPro Edge,,HH,DiMarzio Steve's Special,DiMarzio Air Norton,Passive,
+Ibanez,JS100,N,White,Clear Gloss,Basswood,n/a,Rosewood,6,25.5,EADGBE,Standard 6,Factory,Floyd Rose,,HH,Ibanez Axis Humbucker 2,Ibanez Axis Humbucker 1,Passive,
+Ibanez,RG7620,N,Vampire Red,Clear Gloss,Basswood,n/a,,7,25.5,BEADGBE,Standard 7,09-52,LoPro Edge 7,,HH,Seymour Duncan Nazgul,Seymour Duncan Sentient,Passive,
 Kiesel,A2,N,Brown Burst,Clear Gloss,Black Limba,Burled Maple,Royal Ebony,6,25.5-26.5,C#F#BEG#C#,C# Standard,10-52,Fixed,"14""",HH,Kiesel Thorium,Kiesel Empyrean,Passive,Multiscale
 Kiesel,A2,N,Pink / Orange Fade,Clear Gloss,Swamp Ash,Flamed Maple,Roasted Flamed Maple,6,25.5,EADGBE,Standard 6,10-46,Tremolo,"14""",HH,Kiesel Lithium,Kiesel Lithium,Passive,Kill switch
-Kiesel,A2,Y,Onyx White,Raw Tone,Swamp Ash,,Ebony w/ less color,6,25.5,EADGBE,Standard 6,09-42,Fixed,"14""",HH,Fishman Fluence Modern,Fishman Fluence Modern,Active,
-Kiesel,A2,N,Onyx Blue,Raw Tone,Swamp Ash,,Flamed Maple Blue KTB,6,25.5,EADGBE,Standard 6,10-46,Tremolo,"14""",HH,Kiesel Beryllium,Kiesel Beryllium,Passive,
+Kiesel,A2,Y,Onyx White,Raw Tone,Swamp Ash,n/a,Ebony w/ less color,6,25.5,EADGBE,Standard 6,09-42,Fixed,"14""",HH,Fishman Fluence Modern,Fishman Fluence Modern,Active,
+Kiesel,A2,N,Onyx Blue,Raw Tone,Swamp Ash,n/a,Flamed Maple Blue KTB,6,25.5,EADGBE,Standard 6,10-46,Tremolo,"14""",HH,Kiesel Beryllium,Kiesel Beryllium,Passive,
 Kiesel,A2,N,Orange / Red Burst Flame,Clear Gloss,Mahogany,Flamed Maple,Pale Moon Ebony,6,25.5,EADGBE,Standard 6,10-46,Fixed,"12""-16""",HSS,Kiesel Beryllium,Kiesel Mark's Single Coil / Kiesel Mark's Single Coil,Passive,
 Kiesel,A2,N,Purple Cali Burst,Satin Matte,Swamp Ash,Poplar Burl,Flamed Maple Purple KTB,6,25.5,EADGBE,Standard 6,10-46,Tremolo,"14""",HH,Kiesel Lithium,Kiesel Lithium,Passive,
-Kiesel,A2,N,Green to Purple Color Shift,Raw Tone,Swamp Ash,,Ebony,6,25.5,EADGBE,Standard 6,10-46,Tremolo,"14""",HH,Kiesel Thorium,Kiesel Empyrean,Passive,
+Kiesel,A2,N,Green to Purple Color Shift,Raw Tone,Swamp Ash,n/a,Ebony,6,25.5,EADGBE,Standard 6,10-46,Tremolo,"14""",HH,Kiesel Thorium,Kiesel Empyrean,Passive,
 Kiesel,A2,Y,Pink / Purple Fade,Satin Matte,Swamp Ash,Poplar Burl,Flamed Maple Pink KTB,6,25.5,EADGBE,Standard 6,09-42,Evertune,"20""",HH,Kiesel M12SD,Kiesel Empyrean,Passive,Chambered
-Kiesel,A2,Y,Tropic / Purple / Silver Swirl,Clear Gloss,Alder,,Flamed Maple Aqua KTB,6,25.5-26.5,EADGBE,Standard 6,09-46,Fixed,"20""",HH,Guitarmory Atlas (replaced M12SD),Guitarmory Atlas (replaced Kiesel Empyrean),Passive,Multiscale
+Kiesel,A2,Y,Tropic / Purple / Silver Swirl,Clear Gloss,Alder,n/a,Flamed Maple Aqua KTB,6,25.5-26.5,EADGBE,Standard 6,09-46,Fixed,"20""",HH,Guitarmory Atlas (replaced M12SD),Guitarmory Atlas (replaced Kiesel Empyrean),Passive,Multiscale
 Kiesel,A2,Y,Metal Flake Infused,Clear Gloss,Black Limba,Buckeye Burl,Pale Moon Ebony,7,25.5-26.5,BEADGBE,Standard 7,09-52,Fixed,"20""",HH,Kiesel Thorium,Kiesel Beryllium,Passive,Multiscale
 Kiesel,A2,N,Monster Burst,Clear Gloss,Swamp Ash,Crotch Burl,Richlite,6,25.5,EADGBE,Standard 6,09-46,Tremolo,"12""",HH,Kiesel Illusionist,Kiesel Empyrean,Passive,Chambered
 Kiesel,A2,N,Lizard Burst,Clear Gloss,Alder,Zebrawood,Ebony,6,25.5-26.5,EADGBE,Standard 6,09-42,Tremolo,"20""",HH,Kiesel Lithium,Kiesel Lithium,Passive,Multiscale
 Kiesel,A2 BVD,Y,Fire,Satin Matte,Swamp Ash,Poplar Burl,Roasted Flamed Maple,6,25.5,DADGBE,Drop D,09-42,Fixed,"14""",HH,Kiesel Thorium,Kiesel Empyrean,Passive,Poplar Burl Back
-Kiesel,A2 BVD,Y,Imperial Purple Raw Tone,Raw Tone,Swamp Ash,,Roasted Maple,6,25.5,EADGBE,Standard 6,09-46,Tremolo,"14""",HH,Fishman Fluence Modern,Fishman Fluence Modern,Active,
-Kiesel,Aries,N,Blue Cali Burst,Clear Gloss,Black Limba,Flamed Maple,Ebony,7,25.5-27,BEADGBE,Standard 7,,Fixed,"20""",HSH,Kiesel Thorium,Kiesel Beryllium / Kiesel Lithium Single Coil,Passive,Multiscale
-Kiesel,Aries,N,Blue / Purple Lambo,Clear Gloss,Alder,Flamed Maple,Ebony,7,25.5,BEADGBE,Standard 7,,Tremolo,"14""",HH,Kiesel Lithium,Kiesel Beryllium,Passive,
-Kiesel,Aries BVD,Y,Hot Pink / White Burst,Clear Gloss,Alder,,Richlite,6,25.5,EADGBE,Standard 6,10-46,Tremolo,"14""",HH,Kiesel Illusionist,Kiesel Empyrean,Passive,
+Kiesel,A2 BVD,Y,Imperial Purple Raw Tone,Raw Tone,Swamp Ash,n/a,Roasted Maple,6,25.5,EADGBE,Standard 6,09-46,Tremolo,"14""",HH,Fishman Fluence Modern,Fishman Fluence Modern,Active,
+Kiesel,Aries,N,Blue Cali Burst,Clear Gloss,Black Limba,Flamed Maple,Ebony,7,25.5-27,BEADGBE,Standard 7,Unknown,Fixed,"20""",HSH,Kiesel Thorium,Kiesel Beryllium / Kiesel Lithium Single Coil,Passive,Multiscale
+Kiesel,Aries,N,Blue / Purple Lambo,Clear Gloss,Alder,Flamed Maple,Ebony,7,25.5,BEADGBE,Standard 7,Unknown,Tremolo,"14""",HH,Kiesel Lithium,Kiesel Beryllium,Passive,
+Kiesel,Aries BVD,Y,Hot Pink / White Burst,Clear Gloss,Alder,n/a,Richlite,6,25.5,EADGBE,Standard 6,10-46,Tremolo,"14""",HH,Kiesel Illusionist,Kiesel Empyrean,Passive,
 Kiesel,DC,Y,Color Stabilized Buckeye Burl,Clear Gloss,Swamp Ash,Buckeye Burl Infused,Pale Moon Ebony,6,25.5-26.5,EADGBE,Standard 6,09-42,Fixed,"14""",HH,Kiesel Illusionist,Kiesel Beryllium,Passive,"Multiscale, piezo"
-Kiesel,DC,Y,Orange Abstract Symmetry,Clear Gloss,Alder,,Richlite,6,25.5,EADGBE,Standard 6,09-46,Tremolo,"14""",HH,Bare Knuckle Polymath,Bare Knuckle Polymath,Passive,
-Kiesel,Delos,Y,White w/ Blue Pickguard,Clear Gloss,Alder,,Rosewood,6,25.5,EADGBE,Standard 6,09-42,Tremolo,"14""",HHH,Seymour Duncan Hot Rails,Seymour Duncan Cool Rails / Vintage Rails,Passive,
-Kiesel,Hyperdrive,Y,Rainbow Sparkle,Clear Gloss,Alder,,Royal Ebony,6,25.5,EADGBE,Standard 6,09-42,Tremolo,"14""",HH,Kiesel Illusionist,Kiesel Beryllium,Passive,
+Kiesel,DC,Y,Orange Abstract Symmetry,Clear Gloss,Alder,n/a,Richlite,6,25.5,EADGBE,Standard 6,09-46,Tremolo,"14""",HH,Bare Knuckle Polymath,Bare Knuckle Polymath,Passive,
+Kiesel,Delos,Y,White w/ Blue Pickguard,Clear Gloss,Alder,n/a,Rosewood,6,25.5,EADGBE,Standard 6,09-42,Tremolo,"14""",HHH,Seymour Duncan Hot Rails,Seymour Duncan Cool Rails / Vintage Rails,Passive,
+Kiesel,Hyperdrive,Y,Rainbow Sparkle,Clear Gloss,Alder,n/a,Royal Ebony,6,25.5,EADGBE,Standard 6,09-42,Tremolo,"14""",HH,Kiesel Illusionist,Kiesel Beryllium,Passive,
 Kiesel,K,Y,Natural,Clear Gloss,Mahogany,Spalted Maple,Ebony w/ less color,6,25.5,EADGBE,Standard 6,09-46,Fixed,"14""",HH,Kiesel Thorium,Kiesel Empyrean,Passive,Chambered
 Kiesel,Kyber,N,Natural,Raw Tone,Black Limba,Pale Moon Ebony,Richlite,7,25.5-27,BEADGBE,Standard 7,10-46,Fixed,"20""",HH,Kiesel Thorium,Kiesel Empyrean,Passive,Multiscale
-Kiesel,Osiris,Y,Natural,Clear Gloss,Swamp Ash,Flamed Quilted Maple,Ebony,6,25.5-26.5,EADGBE,Standard 6,09-42,Fixed,"20""",HH,Kiesel Lithium,Kiesel Holdsworth,Passive,"Multiscale, Headless"
+Kiesel,Osiris,Y,Natural,Clear Gloss,Swamp Ash,Flamed Quilted Maple,Ebony,6,25.5-26.5,EADGBE,Standard 6,09-42,Fixed,"20""",HH,Kiesel Lithium,Kiesel Holdsworth,Passive,Multiscale Headless
 Kiesel,Osiris,Y,Night Burst,Clear Gloss,Swamp Ash,Flamed Maple,Ebony w/ less color,7,25.5,BEADGBE,Standard 7,09-52,Tremolo,"20""",HH,Kiesel Illusionist,Kiesel Holdsworth,Passive,Headless
 Kiesel,SCB,N,Honey Burst,Clear Gloss,Swamp Ash,Pale Moon Ebony,Birdseye Maple,6,25.5-26.5,EADGBE,Standard 6,10-46,Fixed,"14""",HH,Kiesel Beryllium,Kiesel Beryllium,Passive,Multiscale
-Kiesel,Ultra-V,N,Natural,Clear Gloss,Mahogany,Spalted Maple,Richlite,6,25,EADGBE,Standard 6,10-46,Fixed,"14""",HH,Seymour Duncan Scourge,Seymour Duncan Scarlet,Passive,Lithium / Lithium factory pickups
-Kiesel,Vader,Y,White Flamed Maple,Clear Gloss,Swamp Ash,Flamed Maple,Richlite,8,27,F#BEADGBE,Standard 8,,Fixed,"20""",HH,Kiesel Lithium,Kiesel Beryllium,Passive,Chambered
-Kiesel,AC2,Y,Honey Burst,Satin Matte,Alder,Zebrawood,Richlite,6,25.5,EADGBE,Standard 6,09-46,Fixed,"12""",Piezo,,,Active,Semi-acoustic
-Kiesel,Kyber,Y,Rainbow Sparkle w/ Red/Black Color Shift,Clear Gloss,Alder,,Richlite,6,25.5-26.5,EADGBE,Standard 6,09-42,Tremolo,"14""",HS,M12SD,Twinblade,Passive,
-Music Man,JP XI,N,Onyx,Clear Gloss,Alder,,Ebony w/ less color,6,25.5,EADGBE,Standard 6,09-46,Tremolo,"20""",HH,DiMarzio Crunch Lab,DiMarzio Liquifire,Passive,Fishman Powerbridge piezo
+Kiesel,Ultra-V,N,Natural,Clear Gloss,Mahogany,Spalted Maple,Richlite,6,25,EADGBE,Standard 6,10-46,Fixed,"14""",HH,Seymore Duncan Scourge,Seymore Duncan Scarlet,Passive,Lithium / Lithium factory pickups
+Kiesel,Vader,Y,White Flamed Maple,Clear Gloss,Swamp Ash,Flamed Maple,Richlite,8,27,F#BEADGBE,Standard 8,Unknown,Fixed,"20""",HH,Kiesel Lithium,Kiesel Beryllium,Passive,Chambered
+Kiesel,AC2,Y,Honey Burst,Satin Matte,Alder,Zebrawood,Richlite,6,25.5,EADGBE,Standard 6,09-46,Fixed,"12""",Piezo,n/a,n/a,Active,Semi-acoustic
+Kiesel,Kyber,Y,Rainbow Sparkle w/ Red/Black Color Shift,Clear Gloss,Alder,n/a,Richlite,6,25.5-26.5,EADGBE,Standard 6,09-42,Tremolo,"14""",HS,M12SD,Twinblade,Passive,
+Music Man,JP XI,N,Onyx,Clear Gloss,Alder,n/a,Ebony w/ less color,6,25.5,EADGBE,Standard 6,09-46,Tremolo,"20""",HH,DiMarzio Crunch Lab,DiMarzio Liquifire,Passive,Fishman Powerbridge piezo
 PRS,Mikael Akerfeldt,N,Tortoise Shell,Clear Gloss,Mahogany,Flamed Maple Veneer,Rosewood,6,25,EADGBE,Standard 6,09-46,PRS Tremolo,,HH,SE HFS Treble Humbucker,SE Vintage Bass Humbucker,Passive,
-Schecter,KM-7 MK-III,N,Blue Crimson,Satin Matte,Swamp Ash,Poplar Burl,Ebony,7,26.5,BEADGBE,Standard 7,,Fixed,"12""-16""",HH,Fishman Fluence Keith Merrow,Fishman Fluence Keith Merrow,Active,
-Solar,A1.6ROP+,N,Red,Raw Tone,Swamp Ash,,Ebony,6,25.5,EADGBE,Standard 6,09-46,Evertune,"14""",HH,Seymour Duncan Solar+,Seymour Duncan Solar+,Passive,
-Solar,A1.7FRON,N,Orange Satin,Satin Matte,Alder,,Ebony,7,25.5,BEADGBE,Standard 7,,Floyd Rose,"15.75""",H + Sustainiac,Seymour Duncan Solar,Sustainiac,Passive,
+Schecter,KM-7 MK-III,N,Blue Crimson,Satin Matte,Swamp Ash,Poplar Burl,Ebony,7,26.5,BEADGBE,Standard 7,Unknown,Fixed,"12""-16""",HH,Fishman Fluence Kieth Merrow,Fishman Fluence Kieth Merrow,Active,
+Solar,A1.6ROP+,N,Red,Raw Tone,Swamp Ash,n/a,Ebony,6,25.5,EADGBE,Standard 6,09-46,Evertune,"14""",HH,Seymour Duncan Solar+,Seymour Duncan Solar+,Passive,
+Solar,A1.7FRON,N,Orange Satin,Satin Matte,Alder,n/a,Ebony,7,25.5,BEADGBE,Standard 7,Unknown,Floyd Rose,"15.75""",Hsustaniac,Seymour Duncan Solar,Sustainiac,Passive,Sustaniac
 Solar,XF1.6FPB,N,Pink / Purple Burst,Satin Matte,Mahogany,Flamed Maple,Ebony,6,24.75,EADGBE,Standard 6,09-46,Evertune,"14""",HH,Seymour Duncan Solar,Seymour Duncan Solar,Passive,
-Epiphone,Alex Lifeson 1976 ES-355 Reissue,N,Alpine White,Gloss,Maple/Poplar (5-ply),,Ebony,6,24.75,EADGBE,Standard 6,10-46,Maestro Vibrola / Tune-O-Matic,"12""",HH,Gibson T-Type,Gibson T-Type,Passive,"Semi-hollow, maple centerblock, Varitone"
+Epiphone,Alex Lifeson 1976 ES-355 Reissue,N,Alpine White,Gloss,Maple/Poplar (5-ply),n/a,Ebony,6,24.75,EADGBE,Standard 6,10-46,Maestro Vibrola / Tune-O-Matic,"12""",HH,Gibson T-Type,Gibson T-Type,Passive,"Semi-hollow, maple centerblock, Varitone"
