@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pickup guide</title>
+<meta name="description" content="{{total}} guitar pickups compared: magnets, DC resistance, how each one sounds, and which guitars in the collection have it.">
+<style>
+{{style}}
+header.in{padding-top:24px;padding-bottom:24px}
+.back{display:inline-block;padding:10px 0;margin-bottom:6px}
+.wall{padding:30px 0 40px}
+.wall h2+p{margin:6px 0 18px;color:var(--pm);max-width:68ch}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 14px;font-size:15px;color:var(--pm)}
+.key li{display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--sel);border:2px solid var(--sel);flex:none}
+.dot.o{background:var(--pn)}
+.scale,.rung{display:grid;grid-template-columns:290px 1fr 104px;gap:0 16px;align-items:center}
+.plot{position:relative;height:100%;min-height:30px;background:linear-gradient(90deg,var(--b1) {{at8}},var(--b2) {{at8}} {{at11}},var(--b1) {{at11}} {{at14}},var(--b2) {{at14}} {{at17}},var(--b1) {{at17}})}
+.wall{--b1:#262f34;--b2:#2f3a40}
+.scale .plot{min-height:46px;font-size:14px;line-height:1.25;color:var(--pt)}
+.scale .plot span{position:absolute;top:5px;padding-left:8px}
+.scale small{display:block;font-size:13px;color:var(--pm)}
+.ladder{list-style:none;margin:0;padding:0}
+.rung{text-decoration:none;font-size:15px}
+.rung:hover{background:var(--pn2)}
+.rung b{font:600 17px/1.2 var(--f);color:var(--pt)}
+.rung span{color:var(--pm)}
+.rung:hover b{color:var(--sel)}
+.rung .dot{position:absolute;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--b1)}
+.rung i{position:absolute;top:50%;height:2px;margin-top:-1px;background:#a77f2b}
+.rung .v{color:var(--pt);font-variant-numeric:tabular-nums}
+.guide{padding-top:44px}
+.guide .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px 56px;margin-top:10px}
+.guide p{margin:0 0 14px;max-width:68ch}
+.classes{margin:0;display:grid;grid-template-columns:auto 1fr;align-content:start}
+.classes dt,.classes dd{margin:0;padding:8px 0;border-top:1px solid var(--ln)}
+.classes dt{padding-right:22px;font-weight:600}
+.classes small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+nav{margin:34px 0 0;display:flex;flex-wrap:wrap;gap:0 22px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+nav a{padding:11px 0}
+.maker{padding-top:46px}
+.maker>p{margin:8px 0 0;max-width:75ch;color:var(--mut)}
+.pickup{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 48px;margin-top:26px;padding-top:22px;border-top:1px solid var(--ln);scroll-margin-top:12px}
+.pickup:target h3{text-decoration:underline;text-decoration-color:var(--sel);text-decoration-thickness:4px;text-underline-offset:6px}
+h3{font:600 25px/1.2 var(--f);margin:0}
+.about{margin:2px 0 0;color:var(--mut)}
+.facts{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:15px}
+.facts dt{color:var(--mut)}.facts dd{margin:0}
+h4{font:600 17px var(--f);margin:18px 0 4px}
+.has{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 14px}
+.has a{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:6px 0;text-decoration:none;font-size:15px;line-height:1.3}
+.has a:hover strong{text-decoration:underline}
+.has strong{font-weight:600}
+.has span span{display:block;color:var(--mut);font-size:14px}
+.has img,.has svg{display:block;width:44px;height:52px;object-fit:cover;object-position:bottom}
+.words p{margin:0 0 12px;max-width:68ch}
+.words p:last-child{margin:0}
+footer{padding-top:50px;padding-bottom:60px;color:var(--mut);font-size:15px}
+footer p{max-width:75ch;margin:0}
+@media(max-width:760px){.scale,.rung{grid-template-columns:1fr auto;gap:0 12px}.scale>span{display:none}.scale .plot,.rung .plot{grid-column:1/-1;grid-row:2;min-height:22px}.scale .plot{min-height:44px;font-size:12px}.scale small{font-size:11px}.scale .plot span{padding-left:4px}.rung{padding:7px 0 0}
+.guide .cols,.pickup{grid-template-columns:1fr}.words{margin-top:18px}}
+</style></head><body>
+<header class="in"><a class="back" href="./">Home</a><h1>Pickup guide</h1><p>The {{total}} pickups in the <a href="guitars.html">guitar collection</a>: what each one is, how it sounds, and which guitars have it.</p></header>
+<main>
+<section class="wall" aria-labelledby="hot"><div class="in"><h2 id="hot">Hottest to mildest</h2>
+<p>Passive pickups with a published DC resistance, in the positions where the collection uses them. Active pickups and piezos have no comparable figure.</p>
+<ul class="key"><li><i class="dot"></i>Bridge</li><li><i class="dot o"></i>Neck or middle</li></ul>
+<div class="scale" aria-hidden="true"><span></span><div class="plot">{{bands}}</div><span></span></div>
+<ol class="ladder">
+{{ladder}}
+</ol></div></section>
+<section class="in guide" aria-labelledby="read"><h2 id="read">How to read the numbers</h2>
+<div class="cols"><div>
+<p>DC resistance is the number everyone quotes as a proxy for how “hot” a pickup is, and it is a useful rough guide. But it measures the resistance of the coil, not the output of the pickup. Magnet type, coil geometry and inductance matter just as much. A 12 kΩ Alnico 2 humbucker and a 12 kΩ ceramic humbucker will not sound or behave alike, and rail or blade designs read far lower than their actual output suggests. Treat the figures as a ranking, not a measurement.</p>
+<p>The practical thing the numbers tell you is how much work the pickup is doing before the amp sees the signal. A hot pickup compresses and distorts on its own, so a high-gain preset needs less amp gain in front of it. A vintage-output pickup passes the signal through more or less untouched and lets the amp do everything. That is why swapping guitars on the same preset can change the feel so much, and why the guitar recommendations in the <a href="./#presets">presets</a> come with Drive and Input Trim adjustments.</p>
+</div><dl class="classes">
+<dt>Vintage<small>under 8 kΩ</small></dt><dd>The amp does the distorting. Cleans up with the volume knob and rewards picking dynamics.</dd>
+<dt>Medium<small>8–11 kΩ</small></dt><dd>The versatile middle. Enough push for gain, enough restraint for cleans.</dd>
+<dt>Hot<small>11–14 kΩ</small></dt><dd>The pickup starts compressing and driving the front end on its own.</dd>
+<dt>Very hot<small>14–17 kΩ</small></dt><dd>Significant self-compression. Back the amp’s gain off to compensate.</dd>
+<dt>Extreme<small>over 17 kΩ</small></dt><dd>Hotter than most actives. Very little dynamic range left.</dd>
+<dt>Active<small>no figure</small></dt><dd>An onboard preamp sets the output, not the winding. Consistent and quiet.</dd>
+</dl></div>
+<nav aria-label="Makers">{{makers}}</nav></section>
+{{sections}}
+</main>
+<footer class="in"><p>Specifications are the ones published by Kiesel Guitars, Seymour Duncan, Fishman, Bare Knuckle Pickups, DiMarzio, Nordstrand Audio, Sustainiac, Solar Guitars and Epiphone. The Gibson T-Type figures come from retailer listings. Where a maker publishes no figure, this page says so.</p></footer>
+</body></html>

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Rebuild the home page and the guitar collection page.
+"""Rebuild the home page, the guitar collection page and the pickup guide.
 
 site/index.html    from the preset pages in site/presets and the guitar list
 site/guitars.html  from the guitar list: data/guitars.csv and data/looks.csv
+site/pickups.html  from data/pickups.md and the guitar list
 
-Run from anywhere after changing a preset page or the guitar list:
+Run from anywhere after changing a preset page, the guitar list or the pickup guide:
     python3 tools/build_index.py
 """
 import colorsys
@@ -13,6 +14,7 @@ import json
 import re
 from pathlib import Path
 
+import pickups
 from draw_guitar import draw, paint_parts
 from guitars import load
 
@@ -114,6 +116,24 @@ def bridge_group(name):
     return "Tremolo" if any(word in name for word in ("Trem", "Vibr", "Bigsby")) else name
 
 
+def linked(key, value, g):
+    """A spec that names pickups becomes [text, pickup] pairs, so the page can link to the pickup guide."""
+    if key == "Configuration":
+        parts, names, between = [value], [f"{g['Brand']} {value}"] if value.lower() == "piezo" else [""], ""
+    elif key in ("Bridge Pickup", "Neck / Middle Pickup"):
+        parts = names = value.split(" / ")
+        between = " / "
+    elif key == "Notes":
+        parts, between = value.split(", "), ", "
+        names = [pickups.piezo_name(g, part) if "piezo" in part.lower() else "" for part in parts]
+    else:
+        return value
+    found = [pickup_for(name) if name else None for name in names]
+    if not any(found):
+        return value
+    return [[(between if i else "") + part, p["slug"] if p else ""] for i, (part, p) in enumerate(zip(parts, found))]
+
+
 def details(g):
     specs = []
     for key in SPECS:
@@ -125,7 +145,7 @@ def details(g):
         elif key == "Gauge" and value == "Factory":
             value = "Factory set"
         if value:
-            specs.append([LABELS.get(key, key), value])
+            specs.append([LABELS.get(key, key), linked(key, value, g)])
     return {"name": g["name"], "style": g["Style"], "custom": g["Custom"] == "Y", "specs": specs,
             "presets": [[p["file"], p["title"], p["style"]] for p in g["presets"]],
             "photo": [g["Photo Credit"], g["Photo Source"], g["Photo Note"]] if g["Photo"] and g["Photo Credit"] else None}
@@ -142,12 +162,61 @@ def write(name, **parts):
     (SITE / name).write_text(page, encoding="utf-8")
 
 
+def ladder(sections):
+    """One row per pickup with a DC resistance, hottest first, showing the positions the guitars use."""
+    rows = []
+    for p in (p for s in sections for p in s["pickups"]):
+        used = {place for _, places in p["guitars"] for place in places}
+        value = {place: p["kohm"].get(place, p["kohm"].get("any")) for place in used}
+        bridge = value.get("bridge")
+        others = sorted({value[k] for k in ("neck", "middle") if value.get(k)}, reverse=True)
+        if bridge or others:
+            rows.append((max([bridge or 0, *others]), p, bridge, others))
+    for _, p, bridge, others in sorted(rows, key=lambda r: (-r[0], r[1]["name"])):
+        marks = [*(("dot o", n) for n in others), *([("dot", bridge)] if bridge else [])]
+        low, high = min(n for _, n in marks), max(n for _, n in marks)
+        line = f'<i style="left:{across(low)};right:{across(high, right=True)}"></i>' if high > low else ""
+        dots = "".join(f'<span class="{c}" style="left:{across(n)}"></span>' for c, n in marks)
+        spoken = ", ".join(filter(None, [f"bridge {bridge:g} kΩ" if bridge else "",
+                                         f"neck or middle {' and '.join(f'{n:g}' for n in others)} kΩ" if others else ""]))
+        shown = " / ".join(str(n) for n in [*([bridge] if bridge else []), *others])
+        yield (f'<li><a class="rung" href="#{p["slug"]}"><span><b>{esc(p["name"])}</b> {esc(p["maker"])}</span>'
+               f'<span class="plot" aria-hidden="true">{line}{dots}</span>'
+               f'<span class="v" aria-label="{spoken}">{shown} kΩ</span></a></li>')
+
+
+def across(kohm, right=False):
+    """Where a DC resistance falls on the chart, which runs from 2 to 20 kΩ."""
+    share = min(max((kohm - 2) / 18, 0), 1) * 100
+    return f"{100 - share if right else share:.4g}%"
+
+
+def entry(p):
+    facts = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in p["fields"].items())
+    has = "".join(f'<li><a href="guitars.html#{g["slug"]}">{picture(g, crop="body")}<span><strong>{esc(g["name"])}</strong>'
+                  f'<span>{esc(g["Style"])}{"" if places == ["piezo"] else ", " + " and ".join(places)}</span></span></a></li>'
+                  for g, places in p["guitars"])
+    about = f'<p class="about">{esc(p["about"])}</p>' if p["about"] else ""
+    return (f'<article class="pickup" id="{p["slug"]}"><div><h3>{esc(p["name"])}</h3>{about}<dl class="facts">{facts}</dl>'
+            f'<h4>Fitted to</h4><ul class="has">{has}</ul></div>'
+            f'<div class="words">{"".join(f"<p>{t}</p>" for t in p["text"])}</div></article>')
+
+
 presets = sorted((read_preset(p) for p in (SITE / "presets").glob("*.html")), key=lambda p: p["title"].casefold())
 guitars = sorted(load(ROOT / "data"), key=color_order)
 for p in presets:
     p["match"] = guitar_for(p, guitars)
     if p["match"]:
         p["match"]["presets"].append(p)
+
+guide = pickups.load(ROOT / "data" / "pickups.md")
+pickup_for = pickups.finder(guide)
+pickups.assign(sorted(guitars, key=lambda g: (g["name"].casefold(), g["Style"].casefold())), pickup_for)
+for section in guide:
+    section["pickups"] = [dict(p, maker="" if section["name"] in (p["name"].split()[0], "Everything else") else section["name"])
+                          for p in section["pickups"] if p["guitars"]]
+guide = [section for section in guide if section["pickups"]]
+total_pickups = sum(len(section["pickups"]) for section in guide)
 
 counts = {s: sum(g["strings"] == s for g in guitars) for s in sorted({g["strings"] for g in guitars})}
 basses = {s for s in counts if all(g["bass"] for g in guitars if g["strings"] == s)}
@@ -173,4 +242,14 @@ write("index.html",
           f'<li><a href="presets/{esc(p["file"])}"><i>{picture(p["match"], crop="body") if p["match"] else ""}</i>'
           f'<div><h3>{esc(p["title"])}</h3><p>{esc(p["style"])}</p></div>'
           f'<div class="rig"><p>{esc(p["guitar"])}</p><p>{esc(p["tuning"])}</p></div></a></li>' for p in presets))
-print(f"Linked {len(presets)} presets and {len(guitars)} guitars")
+
+bands = [("Vintage", "under 8 kΩ", 2), ("Medium", "8–11", 8), ("Hot", "11–14", 11), ("Very hot", "14–17", 14), ("Extreme", "over 17", 17)]
+write("pickups.html",
+      total=total_pickups,
+      **{f"at{n}": across(n) for n in (8, 11, 14, 17)},
+      bands="".join(f'<span style="left:{across(start)}">{name}<small>{limits}</small></span>' for name, limits, start in bands),
+      ladder="\n".join(ladder(guide)),
+      makers="".join(f'<a href="#{s["slug"]}">{esc(s["name"])}</a>' for s in guide),
+      sections="\n".join(f'<section class="in maker" id="{s["slug"]}"><h2>{esc(s["name"])}</h2>{"".join(f"<p>{t}</p>" for t in s["intro"])}\n'
+                         + "\n".join(entry(p) for p in s["pickups"]) + "</section>" for s in guide))
+print(f"Linked {len(presets)} presets, {len(guitars)} guitars and {total_pickups} pickups")
