@@ -1,6 +1,6 @@
-# Axe-Fx III presets
+# Guitars and Axe-Fx III presets
 
-Preset pages for the Fractal Audio Axe-Fx III, published with Azure Static Web Apps.
+A guitar collection page and preset pages for the Fractal Audio Axe-Fx III, published with Azure Static Web Apps.
 Everything in `site/` is public on the website.
 
 ## Add or update a preset
@@ -8,6 +8,13 @@ Everything in `site/` is public on the website.
 1. Put the HTML file in `site/presets/`.
 2. Run `python3 tools/build_index.py` to refresh the home page.
 3. Commit and push to `main`. Once Azure is connected, it publishes the change.
+
+## Add or update a guitar
+
+1. Edit `data/guitars.csv`, one row per guitar. This file is public, so leave out where guitars are kept, what they cost and serial numbers.
+2. `Shape` picks the body outline: superstrat, strat, doublecut, singlecut, semihollow, v, explorer or mockingbird. `Paint` is a pattern and its colors, such as `burst #ff9a26 #b8140f`.
+3. To show a photo instead of the drawing, put it in `site/guitars/` and fill in `Photo` (the file name), `Photo Credit`, `Photo Source` and `Photo Note`.
+4. Run `python3 tools/build_index.py`, then commit and push.
 
 ## Connect Azure (once)
 

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guitar collection</title>
+<meta name="description" content="{{total}} guitars, drawn to scale from their specs, with woods, pickups, tunings and the presets built for them.">
+<style>
+{{style}}
+header.in{padding-top:24px;padding-bottom:24px}
+.back{display:inline-block;padding:10px 0;margin-bottom:6px}
+.wall{padding:18px 0 60px;min-height:70vh}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{font-size:14px;color:var(--pm);display:grid;gap:3px}
+input,select,button{min-height:44px;font:16px var(--f);color:var(--pt);background:var(--pn2);border:1px solid #71838a;border-radius:4px;padding:4px 12px}
+button{cursor:pointer}
+input::placeholder{color:var(--pm)}
+button[aria-pressed=true]{border-color:var(--sel);color:var(--sel)}
+button span{color:var(--pm);margin-left:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#n{margin:0 0 20px;color:var(--pm)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:34px 14px;align-items:end}
+.grid li[hidden]{display:none}
+.grid a{display:grid;text-decoration:none;text-align:center;line-height:1.3}
+.grid svg,.grid img{transition:transform .18s;margin-bottom:12px}
+.grid img{display:block;width:100%;height:auto}
+.grid a:hover svg,.grid a:hover img{transform:translateY(-8px)}
+.grid strong{font:600 17px/1.2 var(--f)}
+.grid a:hover strong{color:var(--sel)}
+.grid span{color:var(--pm);font-size:14px;min-height:2.6em}
+dialog{width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:6px;background:var(--tb);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#000a}
+.d{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+#pic{background:var(--pn);padding:24px 14px;display:grid;place-content:center;color:var(--pm);font-size:13px;text-align:center}
+#pic svg,#pic img{width:auto;max-width:100%;height:min(70vh,600px);margin:0 auto;object-fit:contain}
+#pic a{color:var(--pt)}#pic p{margin:12px 0 0}
+#txt{padding:22px 26px 28px}
+#txt h2{margin-right:90px}
+#sub{margin:4px 0 16px;color:var(--mut);font-size:18px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;font-size:15px}
+dt,dd{margin:0;padding:6px 0;border-top:1px solid var(--ln)}
+dt{color:var(--mut);padding-right:20px}
+h3{font:600 20px var(--f);margin:22px 0 4px}
+#pre li{padding:5px 0}#pre span{display:block;color:var(--mut);font-size:15px}
+#x{position:absolute;right:14px;top:14px;z-index:1;background:var(--tb);color:var(--ink)}
+@media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:26px 8px}.grid strong{font-size:15px}form label{flex:1 1 44%}form select,form input{width:100%}.chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding:3px 20px 3px 3px}.chips button{flex:none}
+.d{grid-template-columns:1fr}#pic svg,#pic img{height:46vh}#txt{padding:18px 18px 26px}#txt h2{margin-right:0}}
+@media(prefers-reduced-motion:reduce){.grid svg,.grid img{transition:none}}
+</style></head><body>
+<header class="in"><a class="back" href="./">Home</a><h1>Guitar collection</h1><p>Pick a guitar to see its woods, pickups, tuning and presets. Drawings follow each guitar's real scale length, strings and pickup layout; body shapes and colors are approximate.</p></header>
+<main class="wall"><div class="in">
+<form id="f" role="search">
+<label>Search<input id="q" type="search" placeholder="Burl, Fishman, Drop D" autocomplete="off"></label>
+<label>Maker<select id="maker"><option value="">All makers</option>{{makers}}</select></label>
+<label>Bridge<select id="bridge"><option value="">All bridges</option>{{bridges}}</select></label>
+<label>Tuning<select id="tuning"><option value="">All tunings</option>{{tunings}}</select></label>
+<label>Arrange by<select id="sort"><option value="color">Color</option><option value="maker">Maker</option><option value="scale">Scale length</option></select></label>
+</form>
+<div class="chips" role="group" aria-label="Show only">{{chips}}<button type="button" data-is="multiscale" aria-pressed="false">Multiscale</button><button type="button" data-is="custom" aria-pressed="false">Custom build</button><button type="button" data-is="preset" aria-pressed="false">Has a preset</button></div>
+<p id="n" role="status">{{total}} guitars</p>
+<ul class="grid" id="g">
+{{cards}}
+</ul></div></main>
+<dialog id="d" aria-labelledby="name"><button type="button" id="x">Close</button><div class="d"><div id="pic"></div><div id="txt"><h2 id="name"></h2><p id="sub"></p><dl id="specs"></dl><div id="pre"></div></div></div></dialog>
+<script type="application/json" id="data">{{data}}</script>
+<script>
+{
+const $ = id => document.getElementById(id), data = JSON.parse($('data').textContent);
+const cards = [...$('g').children], chips = [...document.querySelectorAll('.chips button')];
+const el = (tag, text, props) => Object.assign(document.createElement(tag), {textContent: text}, props);
+
+function filter() {
+  const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const on = chips.filter(c => c.ariaPressed === 'true');
+  const strings = on.filter(c => c.dataset.strings).map(c => c.dataset.strings);
+  const kinds = on.filter(c => c.dataset.is).map(c => c.dataset.is);
+  let shown = 0;
+  for (const c of cards) {
+    const s = c.dataset;
+    const ok = words.every(w => s.words.includes(w)) && ['maker', 'bridge', 'tuning'].every(k => !$(k).value || $(k).value === s[k])
+      && (!strings.length || strings.includes(s.strings)) && kinds.every(k => s.is.split(' ').includes(k));
+    c.hidden = !ok;
+    shown += ok;
+  }
+  $('n').textContent = shown ? shown + (shown === 1 ? ' guitar' : ' guitars') : 'No guitars match. Clear a filter to see more.';
+}
+function arrange() {
+  const by = $('sort').value, name = c => c.querySelector('strong').textContent;
+  const order = {color: () => 0, maker: (a, b) => name(a).localeCompare(name(b)), scale: (a, b) => a.dataset.scale - b.dataset.scale}[by];
+  $('g').append(...[...cards].sort(order));
+}
+function show() {
+  const slug = decodeURIComponent(location.hash.slice(1)), g = Object.hasOwn(data, slug) && data[slug];
+  if (!g) { if ($('d').open) $('d').close(); return; }
+  const art = document.querySelector(`#g a[href="#${slug}"]`).firstElementChild.cloneNode(true);
+  $('pic').replaceChildren(art);
+  if (g.photo) {
+    const [credit, source, note] = g.photo, p = el('p', 'Photo: ');
+    p.append(source ? el('a', credit, {href: source}) : credit, note ? '. ' + note : '');
+    $('pic').append(p);
+  }
+  $('name').textContent = g.name;
+  $('sub').textContent = g.style + (g.custom ? ', custom build' : '');
+  $('specs').replaceChildren(...g.specs.flatMap(([k, v]) => [el('dt', k), el('dd', v)]));
+  $('pre').replaceChildren();
+  if (g.presets.length) {
+    const list = el('ul');
+    list.append(...g.presets.map(([file, title, style]) => {
+      const li = el('li');
+      li.append(el('a', title, {href: 'presets/' + file}), el('span', style));
+      return li;
+    }));
+    $('pre').append(el('h3', 'Presets for this guitar'), list);
+  }
+  if (!$('d').open) $('d').showModal();
+  $('d').scrollTop = 0;
+}
+$('f').addEventListener('submit', e => e.preventDefault());
+$('f').addEventListener('input', filter);
+$('sort').addEventListener('change', arrange);
+for (const c of chips) c.addEventListener('click', () => { c.ariaPressed = String(c.ariaPressed !== 'true'); filter(); });
+$('x').addEventListener('click', () => $('d').close());
+$('d').addEventListener('click', e => { if (e.target === $('d')) $('d').close(); });
+$('d').addEventListener('close', () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
+addEventListener('hashchange', show);
+filter();
+arrange();
+show();
+}
+</script></body></html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guitars and presets</title>
+<meta name="description" content="A guitar collection, and tone presets for the Fractal Audio Axe-Fx III.">
+<style>
+{{style}}
+header.in{padding-top:36px;padding-bottom:26px}
+.wall{padding:26px 0 0;overflow:hidden}
+.top{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}
+.top a{font-size:18px;padding:8px 0}
+.row{display:grid;grid-template-columns:repeat(11,minmax(104px,1fr));align-items:end;margin-top:6px}
+.row a{display:block;transition:transform .18s}
+.row a:hover,.row a:focus-visible{transform:translateY(-10px)}
+.row li{margin-bottom:-14px}
+#presets{padding-top:46px;padding-bottom:70px}
+#presets>p{margin:6px 0 18px;color:var(--mut)}
+.list{border-top:1px solid var(--ln)}
+.list li{border-bottom:1px solid var(--ln)}
+.list a{display:grid;grid-template-columns:64px 5fr 4fr;align-items:center;gap:2px 24px;padding:12px;color:inherit;text-decoration:none}
+.list a:hover{background:var(--hi)}
+.list i{width:64px}
+.list svg{max-height:84px}
+h3{font:600 23px/1.2 var(--f);margin:0 0 3px;color:var(--lk)}
+.list p{margin:0}.rig{color:var(--mut);font-size:15px}
+@media(max-width:700px){.list a{grid-template-columns:56px 1fr;gap:4px 16px;padding:14px 0}.list i{width:56px;grid-row:1/3}.rig{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.row a{transition:none}}
+</style></head><body>
+<header class="in"><h1>Guitars and presets</h1><p>The guitar collection, and the Axe-Fx III tones built around it.</p></header>
+<main>
+<section class="wall" aria-labelledby="col"><div class="in">
+<div class="top"><h2 id="col">Collection</h2><a href="guitars.html">See all {{total}} guitars</a></div>
+<ul class="row">
+{{row}}
+</ul></div></section>
+<section class="in" id="presets"><h2>Axe-Fx III presets</h2>
+<p>Each page has a clickable signal chain, the settings for every block, and the scenes.</p>
+<ul class="list">
+{{presets}}
+</ul></section>
+</main></body></html>
