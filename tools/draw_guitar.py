@@ -1,8 +1,8 @@
-"""Draw a guitar as SVG from its row in data/guitars.csv.
+"""Draw a guitar as SVG.
 
 Units are tenths of an inch, with the bridge at (0, 0) and the neck pointing up,
 so scale lengths, fret positions and fanned frets are true to each guitar.
-Body outlines and paint colors are illustrations, set by the Shape and Paint columns.
+Body outlines and paint colors are illustrations, set by Shape and Paint in data/looks.csv or guessed in guitars.py.
 """
 import itertools
 import math
@@ -38,12 +38,6 @@ def board_color(name):
         if key in name:
             return BOARDS[key]
     return "#211c1a"
-
-
-def scales(text):
-    """Treble and bass side scale lengths, in tenths of an inch."""
-    values = [float(v) * 10 for v in text.split("-")]
-    return values[0], values[-1]
 
 
 def blobs(rng, color, count, size, opacity):
@@ -101,10 +95,9 @@ def texture(rng, kind, colors, top):
     return out
 
 
-def pickups(config, neck_y, slant, half, active):
+def pickups(letters, neck_y, slant, half, active):
     """Pickup rectangles, bridge first. slant is how far the bass side sits below the treble side."""
-    letters = {"H + Sustainiac": "HH", "Piezo": ""}.get(config, config)
-    spots = {0: [], 2: [-14, neck_y], 3: [-14, (neck_y - 14) / 2, neck_y]}[len(letters)]
+    spots = {0: [], 1: [-14], 2: [-14, neck_y], 3: [-14, (neck_y - 14) / 2, neck_y]}[len(letters)]
     out = ""
     for letter, y in zip(letters, spots):
         tilt = math.degrees(math.atan2(-slant * (.9 if y == -14 else .4), half * 2.6))
@@ -165,13 +158,14 @@ def draw(g, crop=None):
     """Return an <svg> for one guitar. crop="body" shows only the body."""
     uid = f"g{next(ids)}"
     rng = random.Random(g["slug"])
-    shape, outline = g["Shape"], BODIES[g["Shape"]]
+    shape = g["Shape"] if g["Shape"] in BODIES else "superstrat"
+    outline = BODIES[shape]
     kind, colors, guard = paint_parts(g["Paint"])
-    strings = int(g["Strings"])
+    strings = g["strings"]
     courses = 6 if strings == 12 else strings
-    pitch = 3.9 if "Bass" in g["Notes"] else 2.9
+    pitch = 3.9 if g["bass"] else 2.9
     nut, end = courses * pitch / 2, courses * pitch / 2 * 1.32
-    treble, bass = scales(g["Scale"])
+    treble, bass = (length * 10 for length in g["scale"])  # tenths of an inch
     headless = "Headless" in g["Notes"] or g["Model"] == "Vader"
     count = FRETS.get(shape, 24)
     offset = (bass - treble) * 2 ** (-7 / 12) if bass != treble else 0  # frets square up near the 7th
@@ -219,7 +213,7 @@ def draw(g, crop=None):
         extras += f'<path d="M14-62L34-40L30 2L18 2Z" fill="{guard}"/>'
     knob_spots = {"v": [(34, 38), (45, 56)], "explorer": [(34, 32), (48, 38)], "x": [(28, 4), (36, 26)], "semihollow": [(40, 40), (58, 46), (34, 58), (52, 62)],
                   "mockingbird": [(32, 30), (46, 44)]}.get(shape, [(37, 22), (45, 6)])
-    if g["Configuration"] == "Piezo":
+    if not g["pickups"]:
         knob_spots = []
     knobs = "".join(f'<circle cx="{x}" cy="{y}" r="4.6" fill="#1c1e20" stroke="#8f979d" stroke-width="1.1"/>' for x, y in knob_spots)
 
@@ -238,7 +232,7 @@ def draw(g, crop=None):
         f'{head}<polygon points="{-nut:.1f},{b0:.1f} {nut:.1f},{t0:.1f} {end:.1f},{t1:.1f} {-end:.1f},{b1:.1f}" fill="{wood}" stroke="#000" stroke-width=".7"/>'
         f'<path d="{lines}" stroke="#c9cdd0" stroke-width=".9" opacity=".85"/><g fill="#efeee8" opacity=".9">{dots}</g>'
         f'<path d="M{-nut:.1f} {b0:.1f}L{nut:.1f} {t0:.1f}" stroke="#efeee8" stroke-width="2"/>'
-        f'{pickups(g["Configuration"], b1 / 2 + t1 / 2 + 11, offset, end, active)}'
-        f'{bridge(g["Bridge"], end, offset, headless, g["Configuration"] == "Piezo")}{knobs}'
+        f'{pickups(g["pickups"], b1 / 2 + t1 / 2 + 11, offset, end, active)}'
+        f'{bridge(g["Bridge"], end, offset, headless, not g["pickups"])}{knobs}'
         f'<path d="{wires}" stroke="#e8ebed" stroke-width=".55"/></svg>'
     )

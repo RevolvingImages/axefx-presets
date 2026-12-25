@@ -1,0 +1,74 @@
+name: Update guitars from the spreadsheet
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      allow_big_change:
+        description: Accept the list even if it lost many guitars
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # save the new list
+  issues: write # report a list that could not be read
+  actions: write # keep the schedule switched on
+
+concurrency: update-guitars
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PROBLEM: The guitar list could not be updated from the spreadsheet
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the list and rebuild the pages
+        id: build
+        env:
+          BIG_CHANGE: ${{ inputs.allow_big_change && '--allow-big-change' || '' }}
+        run: |
+          open=$(gh issue list --state open --search "\"$PROBLEM\" in:title" --json number --jq '.[0].number // empty')
+          if message=$(python3 tools/sync_sheet.py $BIG_CHANGE 2>&1 && python3 tools/build_index.py 2>&1); then
+            echo "$message"
+            if [ -n "$open" ]; then gh issue close "$open" --comment "The list is updating again."; fi
+          else
+            echo "::warning::$(echo "$message" | tail -n 1)"
+            git checkout -- .
+            if [ -z "$open" ]; then
+              gh issue create --title "$PROBLEM" --body "$(echo "$message" | tail -n 1)
+
+          The website still shows the last good list. This issue closes itself once an update works."
+            fi
+            exit 0
+          fi
+          if [ -n "$(git status --porcelain data site)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data site
+            git commit -m "Update guitars from the spreadsheet"
+            git pull --rebase
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # A push made by a workflow does not start the Azure workflow, so publish from here.
+      - name: Publish
+        if: steps.build.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_LIVELY_CLIFF_00B535310 }}
+          action: upload
+          app_location: ./site
+          api_location: ""
+          output_location: .
+
+      # GitHub switches off schedules after 60 days without activity in the repository.
+      - name: Keep the schedule on
+        if: always()
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update-guitars.yml/enable"
