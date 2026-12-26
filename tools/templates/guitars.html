@@ -9,7 +9,7 @@ header.in{padding-top:24px;padding-bottom:24px}
 .wall{padding:18px 0 60px;min-height:70vh}
 form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 label{font-size:14px;color:var(--pm);display:grid;gap:3px}
-input,select,button{min-height:44px;font:16px var(--f);color:var(--pt);background:var(--pn2);border:1px solid #71838a;border-radius:4px;padding:4px 12px}
+input,select,button{min-height:44px;font:16px var(--f);color:var(--pt);background:var(--pn2);border:1px solid var(--pl);border-radius:4px;padding:4px 12px}
 button{cursor:pointer}
 input::placeholder{color:var(--pm)}
 button[aria-pressed=true]{border-color:var(--sel);color:var(--sel)}
@@ -21,7 +21,7 @@ button span{color:var(--pm);margin-left:3px}
 .grid a{display:grid;text-decoration:none;text-align:center;line-height:1.3}
 .grid svg,.grid img{transition:transform .18s;margin-bottom:12px}
 .grid img{display:block;width:100%;height:auto}
-.grid img,#pic img{filter:drop-shadow(0 0 1px #c3ced380)}
+.grid img,#pic img{filter:drop-shadow(1px 3px 3px #0d151866)}
 .grid a:hover svg,.grid a:hover img{transform:translateY(-8px)}
 .grid strong{font:600 17px/1.2 var(--f)}
 .grid a:hover strong{color:var(--sel)}
